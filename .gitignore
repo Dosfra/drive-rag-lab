@@ -1,0 +1,18 @@
+# Secrets: never commit
+.env
+credentials/
+*.json.token
+token.json
+client_secret*.json
+
+# Python / uv
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local caches and outputs
+.cache/
+models/
+*.log
+nordfroid_corpus.zip

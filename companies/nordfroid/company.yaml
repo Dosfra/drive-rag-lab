@@ -1,0 +1,12 @@
+# Company profile: everything that changes from one company (or client) to another.
+# The engine settings (chunk size, search steps, models) stay in config.yaml.
+
+name: NordFroid Logistique                       # used in the prompts
+description: a cold-chain logistics company      # one short phrase, also used in the prompts
+main_language: fr        # language of the context lines (Stage 6) and the default answer language
+languages: [fr, en, nl]  # languages of the documents and questions (fr, en, nl, de, es, it, pt)
+teams: [HR, QHSE, IT helpdesk, operations]  # suggested when the documents do not contain the answer
+
+# Also in this folder:
+#   users.yaml    who may see what: Drive folder -> group, and the users of the demo
+#   golden.jsonl  the test questions with their expected sources and answers

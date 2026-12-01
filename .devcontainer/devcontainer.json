@@ -1,0 +1,20 @@
+{
+  "name": "Drive RAG Lab demo",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "hostRequirements": { "cpus": 4, "memory": "16gb", "storage": "32gb" },
+  "secrets": {
+    "GROQ_API_KEY": {
+      "description": "Free key from console.groq.com (API Keys). The demo writes and checks answers with Groq's free hosted models.",
+      "documentationUrl": "https://console.groq.com/keys"
+    }
+  },
+  "containerEnv": { "LLM_PROVIDER": "groq" },
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "postAttachCommand": "bash .devcontainer/start.sh",
+  "forwardPorts": [8501],
+  "portsAttributes": {
+    "8501": { "label": "Demo app", "onAutoForward": "openBrowser" }
+  }
+}

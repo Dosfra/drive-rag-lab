@@ -1,0 +1,7 @@
+# Copy this folder to companies/<your-company-id>/ and fill it in. See ADAPTING.md.
+
+name: Example Company                    # used in the prompts
+description: a logistics company         # one short phrase: what the company does
+main_language: en        # language most employees ask in (context lines and default answer language)
+languages: [en, fr]      # languages of the documents and questions: fr, en, nl, de, es, it, pt
+teams: [HR, IT helpdesk, quality, operations]  # suggested when the documents do not contain the answer

@@ -1,0 +1,20 @@
+# Who may see what.
+# folder_groups: each top-level subfolder of the Drive root folder gives its files to one group.
+# A file is readable by: its real Drive permissions (users, groups, domain, "anyone")
+#                        PLUS the group of its folder.
+# users: demo identities for the app's user selector and the tests. In production, a user's groups
+# come from the company directory (for example Google Groups), not from this file.
+
+folder_groups:
+  All: group:all
+  HR: group:hr
+
+users:
+  alex:
+    name: Alex Example
+    role: Warehouse team leader
+    groups: [group:all]
+  sam:
+    name: Sam Example
+    role: HR officer
+    groups: [group:all, group:hr]

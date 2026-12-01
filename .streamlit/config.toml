@@ -1,0 +1,9 @@
+# Demo-friendly Streamlit settings
+[client]
+toolbarMode = "viewer"     # hide the developer toolbar (Deploy, Rerun) during demos
+
+[browser]
+gatherUsageStats = false
+
+[server]
+runOnSave = false

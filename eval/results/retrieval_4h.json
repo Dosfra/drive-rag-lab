@@ -1,0 +1,856 @@
+{
+  "summary": {
+    "version": "4h. Hybrid + context, no rerank",
+    "n_scored": 32,
+    "hit_rate_5": 0.9375,
+    "mrr": 0.8940972222222222,
+    "recall_10": 1.0,
+    "retrieval_leaks": 0,
+    "avg_retrieval_ms": 155.26446942492385,
+    "by_type": {
+      "direct": {
+        "n": 10,
+        "hit_rate_5": 1.0,
+        "mrr": 0.95,
+        "recall_10": 1.0
+      },
+      "synonym": {
+        "n": 6,
+        "hit_rate_5": 1.0,
+        "mrr": 0.9166666666666666,
+        "recall_10": 1.0
+      },
+      "exact_code": {
+        "n": 6,
+        "hit_rate_5": 1.0,
+        "mrr": 1.0,
+        "recall_10": 1.0
+      },
+      "cross_lingual": {
+        "n": 5,
+        "hit_rate_5": 0.6,
+        "mrr": 0.5222222222222223,
+        "recall_10": 1.0
+      },
+      "multi_chunk": {
+        "n": 5,
+        "hit_rate_5": 1.0,
+        "mrr": 1.0,
+        "recall_10": 1.0
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "D01",
+      "type": "direct",
+      "question": "Quelle est la température maximale autorisée pour stocker des produits frais ?",
+      "retrieved": [
+        "PRO-001_Regles_temperature_chaine_du_froid",
+        "Referentiel_produits_temperatures",
+        "PRO-001_Regles_temperature_chaine_du_froid",
+        "PRO-001_Regles_temperature_chaine_du_froid",
+        "PRO-001_Regles_temperature_chaine_du_froid",
+        "AO-2026-07_Reponse_Hexalia_Distribution",
+        "PRO-021_Procedure_reception_marchandises_v3_2026",
+        "Referentiel_produits_temperatures",
+        "PRO-021_Procedure_reception_marchandises_v3_2026",
+        "Supplier_Delivery_Requirements_EN"
+      ],
+      "hit5": true,
+      "rr": 1.0,
+      "recall10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "id": "D02",
+      "type": "direct",
+      "question": "Dans quel délai un avoir est-il émis après l'acceptation d'un retour client ?",
+      "retrieved": [
+        "Politique_retours_clients",
+        "Politique_retours_clients",
+        "Politique_retours_clients",
+        "Politique_retours_clients",
+        "PRO-021_Procedure_reception_marchandises_v3_2026",
+        "PRO-021_Procedure_reception_marchandises_v2_2023",
+        "Politique_conges_et_absences",
+        "PRO-021_Procedure_reception_marchandises_v3_2026",
+        "PRO-021_Procedure_reception_marchandises_v2_2023",
+        "AO-2026-07_Reponse_Hexalia_Distribution"
+      ],
+      "hit5": true,
+      "rr": 1.0,
+      "recall10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "id": "D03",
+      "type": "direct",
+      "question": "Combien de jours de congés payés a-t-on par an ?",
+      "retrieved": [
+        "Politique_conges_et_absences",
+        "Politique_conges_et_absences",
+        "Politique_conges_et_absences",
+        "Procedure_mobilite_interne",
+        "Politique_retours_clients",
+        "Politique_retours_clients",
+        "Afvalbeheer_Antwerpen_NL",
+        "Grille_salaires_2026",
+        "Grille_salaires_2026",
+        "CR_reunion_securite_2026-10"
+      ],
+      "hit5": true,
+      "rr": 1.0,
+      "recall10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "id": "D04",
+      "type": "direct",
+      "question": "Quelle est la longueur minimale d'un mot de passe ?",
+      "retrieved": [
+        "Politique_securite_informatique",
+        "Politique_securite_informatique",
+        "Politique_retours_clients",
+        "Politique_retours_clients",
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "Visitor_Safety_Rules_EN",
+        "Guide_accueil_nouveaux_arrivants",
+        "PRO-001_Regles_temperature_chaine_du_froid",
+        "Politique_securite_informatique",
+        "Veiligheidsinstructies_vriescellen_Antwerpen_NL"
+      ],
+      "hit5": true,
+      "rr": 1.0,
+      "recall10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "id": "D05",
+      "type": "direct",
+      "question": "À quelle fréquence faut-il nettoyer les chambres froides positives ?",
+      "retrieved": [
+        "PRO-030_Nettoyage_desinfection_chambres_froides",
+        "PRO-030_Nettoyage_desinfection_chambres_froides",
+        "Guide_accueil_nouveaux_arrivants",
+        "PRO-050_Plan_continuite_coupure_electrique",
+        "PRO-001_Regles_temperature_chaine_du_froid",
+        "Guide_accueil_nouveaux_arrivants",
+        "Visitor_Safety_Rules_EN",
+        "PRO-021_Procedure_reception_marchandises_v3_2026",
+        "Referentiel_produits_temperatures",
+        "PRO-021_Procedure_reception_marchandises_v3_2026"
+      ],
+      "hit5": true,
+      "rr": 1.0,
+      "recall10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "id": "D06",
+      "type": "direct",
+      "question": "Quelle est l'autonomie du groupe électrogène ?",
+      "retrieved": [
+        "PRO-050_Plan_continuite_coupure_electrique",
+        "PRO-050_Plan_continuite_coupure_electrique",
+        "PRO-050_Plan_continuite_coupure_electrique",
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "PRO-040_Chargement_camions_frigorifiques",
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "PRO-021_Procedure_reception_marchandises_v3_2026",
+        "Veiligheidsinstructies_vriescellen_Antwerpen_NL",
+        "PRO-040_Chargement_camions_frigorifiques"
+      ],
+      "hit5": true,
+      "rr": 1.0,
+      "recall10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "id": "D07",
+      "type": "direct",
+      "question": "Quelle est la durée du contrat avec Verdélice Nord et quel est le préavis ?",
+      "retrieved": [
+        "Contrat_prestation_logistique_Verdelice_Nord",
+        "Contrat_prestation_logistique_Verdelice_Nord",
+        "AO-2026-07_Reponse_Hexalia_Distribution",
+        "AO-2026-07_Reponse_Hexalia_Distribution",
+        "Note_budget_2027_direction",
+        "Referentiel_produits_temperatures",
+        "Tender_Response_Fresqo_Benelux_EN",
+        "Supplier_Delivery_Requirements_EN",
+        "PRO-021_Procedure_reception_marchandises_v3_2026",
+        "CR_reunion_securite_2026-10"
+      ],
+      "hit5": true,
+      "rr": 1.0,
+      "recall10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "id": "D08",
+      "type": "direct",
+      "question": "Quel est le délai pour déclarer une non-conformité constatée à la réception ?",
+      "retrieved": [
+        "PRO-021_Procedure_reception_marchandises_v3_2026",
+        "PRO-021_Procedure_reception_marchandises_v2_2023",
+        "Politique_retours_clients",
+        "Politique_retours_clients",
+        "PRO-021_Procedure_reception_marchandises_v3_2026",
+        "Politique_retours_clients",
+        "Politique_retours_clients",
+        "PRO-021_Procedure_reception_marchandises_v3_2026",
+        "PRO-021_Procedure_reception_marchandises_v3_2026",
+        "Tender_Response_Fresqo_Benelux_EN"
+      ],
+      "hit5": true,
+      "rr": 1.0,
+      "recall10": 1.0,
+      "first_rank": 1,
+      "outdated_rank": 2
+    },
+    {
+      "id": "D09",
+      "type": "direct",
+      "question": "Combien coûte le transport d'une palette de surgelés en zone 3 ?",
+      "retrieved": [
+        "PRO-001_Regles_temperature_chaine_du_froid",
+        "Grille_tarifaire_transport_2026",
+        "Grille_tarifaire_transport_2026",
+        "AO-2026-07_Reponse_Hexalia_Distribution",
+        "PRO-021_Procedure_reception_marchandises_v3_2026",
+        "Referentiel_produits_temperatures",
+        "PRO-001_Regles_temperature_chaine_du_froid",
+        "AO-2026-07_Reponse_Hexalia_Distribution",
+        "PRO-021_Procedure_reception_marchandises_v3_2026",
+        "Politique_retours_clients"
+      ],
+      "hit5": true,
+      "rr": 0.5,
+      "recall10": 1.0,
+      "first_rank": 2
+    },
+    {
+      "id": "D10",
+      "type": "direct",
+      "question": "Quand se termine la campagne d'entretiens annuels 2027 ?",
+      "retrieved": [
+        "Campagne_entretiens_annuels_2027",
+        "Campagne_entretiens_annuels_2027",
+        "CR_reunion_securite_2026-10",
+        "Quality_Certifications_Summary_EN",
+        "Procedure_mobilite_interne",
+        "Politique_conges_et_absences",
+        "CR_reunion_securite_2026-10",
+        "Quality_Certifications_Summary_EN",
+        "Politique_conges_et_absences",
+        "Annuaire_services_et_contacts"
+      ],
+      "hit5": true,
+      "rr": 1.0,
+      "recall10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "id": "S01",
+      "type": "synonym",
+      "question": "Combien de temps puis-je rester dans le congélateur sans faire de pause ?",
+      "retrieved": [
+        "PRO-001_Regles_temperature_chaine_du_froid",
+        "Veiligheidsinstructies_vriescellen_Antwerpen_NL",
+        "PRO-040_Chargement_camions_frigorifiques",
+        "PRO-050_Plan_continuite_coupure_electrique",
+        "Guide_accueil_nouveaux_arrivants",
+        "Politique_retours_clients",
+        "Politique_conges_et_absences",
+        "AO-2026-07_Reponse_Hexalia_Distribution",
+        "Referentiel_produits_temperatures",
+        "PRO-001_Regles_temperature_chaine_du_froid"
+      ],
+      "hit5": true,
+      "rr": 0.5,
+      "recall10": 1.0,
+      "first_rank": 2
+    },
+    {
+      "id": "S02",
+      "type": "synonym",
+      "question": "Un client nous renvoie des produits abîmés pendant la livraison, quel code utiliser ?",
+      "retrieved": [
+        "Politique_retours_clients",
+        "Politique_retours_clients",
+        "Politique_retours_clients",
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "PRO-001_Regles_temperature_chaine_du_froid",
+        "AO-2026-07_Reponse_Hexalia_Distribution",
+        "Politique_retours_clients",
+        "PRO-021_Procedure_reception_marchandises_v3_2026",
+        "PRO-021_Procedure_reception_marchandises_v2_2023",
+        "PRO-021_Procedure_reception_marchandises_v3_2026"
+      ],
+      "hit5": true,
+      "rr": 1.0,
+      "recall10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "id": "S03",
+      "type": "synonym",
+      "question": "Je vais être papa, combien de jours d'absence ai-je pour l'arrivée du bébé ?",
+      "retrieved": [
+        "Politique_conges_et_absences",
+        "Politique_conges_et_absences",
+        "Politique_retours_clients",
+        "Visitor_Safety_Rules_EN",
+        "PRO-021_Procedure_reception_marchandises_v3_2026",
+        "PRO-021_Procedure_reception_marchandises_v3_2026",
+        "PRO-021_Procedure_reception_marchandises_v2_2023",
+        "Afvalbeheer_Antwerpen_NL",
+        "Contrat_prestation_logistique_Verdelice_Nord",
+        "AO-2026-07_Reponse_Hexalia_Distribution"
+      ],
+      "hit5": true,
+      "rr": 1.0,
+      "recall10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "id": "S04",
+      "type": "synonym",
+      "question": "J'ai reçu un mail bizarre qui me demande mon mot de passe, qu'est-ce que je fais ?",
+      "retrieved": [
+        "Politique_securite_informatique",
+        "Politique_securite_informatique",
+        "Politique_retours_clients",
+        "PRO-021_Procedure_reception_marchandises_v3_2026",
+        "Politique_retours_clients",
+        "Politique_retours_clients",
+        "PRO-030_Nettoyage_desinfection_chambres_froides",
+        "PRO-021_Procedure_reception_marchandises_v2_2023",
+        "Visitor_Safety_Rules_EN",
+        "Visitor_Safety_Rules_EN"
+      ],
+      "hit5": true,
+      "rr": 1.0,
+      "recall10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "id": "S05",
+      "type": "synonym",
+      "question": "Quels vêtements faut-il porter pour travailler dans les zones à -25 degrés ?",
+      "retrieved": [
+        "Guide_accueil_nouveaux_arrivants",
+        "Referentiel_produits_temperatures",
+        "Veiligheidsinstructies_vriescellen_Antwerpen_NL",
+        "PRO-050_Plan_continuite_coupure_electrique",
+        "PRO-030_Nettoyage_desinfection_chambres_froides",
+        "Referentiel_produits_temperatures",
+        "PRO-001_Regles_temperature_chaine_du_froid",
+        "PRO-001_Regles_temperature_chaine_du_froid",
+        "PRO-001_Regles_temperature_chaine_du_froid",
+        "PRO-001_Regles_temperature_chaine_du_froid"
+      ],
+      "hit5": true,
+      "rr": 1.0,
+      "recall10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "id": "S06",
+      "type": "synonym",
+      "question": "Est-ce que je peux prendre des vacances entre Noël et le jour de l'an ?",
+      "retrieved": [
+        "Politique_conges_et_absences",
+        "Politique_conges_et_absences",
+        "PRO-001_Regles_temperature_chaine_du_froid",
+        "PRO-021_Procedure_reception_marchandises_v3_2026",
+        "Contrat_prestation_logistique_Verdelice_Nord",
+        "Guide_accueil_nouveaux_arrivants",
+        "Annuaire_services_et_contacts",
+        "Guide_accueil_nouveaux_arrivants",
+        "Politique_retours_clients",
+        "Politique_conges_et_absences"
+      ],
+      "hit5": true,
+      "rr": 1.0,
+      "recall10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "id": "C01",
+      "type": "exact_code",
+      "question": "Que faire en cas d'alerte ALR-204 ?",
+      "retrieved": [
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "PRO-050_Plan_continuite_coupure_electrique",
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "Driver_Handbook_EN",
+        "Veiligheidsinstructies_vriescellen_Antwerpen_NL"
+      ],
+      "hit5": true,
+      "rr": 1.0,
+      "recall10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "id": "C02",
+      "type": "exact_code",
+      "question": "Qui faut-il appeler pour une alerte ALR-311 ?",
+      "retrieved": [
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "PRO-050_Plan_continuite_coupure_electrique",
+        "Driver_Handbook_EN",
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "Veiligheidsinstructies_vriescellen_Antwerpen_NL"
+      ],
+      "hit5": true,
+      "rr": 1.0,
+      "recall10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "id": "C03",
+      "type": "exact_code",
+      "question": "Que signifie le code ALR-205 ?",
+      "retrieved": [
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "Politique_retours_clients",
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "Driver_Handbook_EN",
+        "PRO-050_Plan_continuite_coupure_electrique"
+      ],
+      "hit5": true,
+      "rr": 1.0,
+      "recall10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "id": "C04",
+      "type": "exact_code",
+      "question": "Que veut dire le motif de retour RET-04 ?",
+      "retrieved": [
+        "Politique_retours_clients",
+        "Politique_retours_clients",
+        "Politique_retours_clients",
+        "PRO-050_Plan_continuite_coupure_electrique",
+        "Politique_retours_clients",
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "Driver_Handbook_EN",
+        "PRO-050_Plan_continuite_coupure_electrique",
+        "PRO-050_Plan_continuite_coupure_electrique",
+        "PRO-014_Gestion_des_alertes_entrepot"
+      ],
+      "hit5": true,
+      "rr": 1.0,
+      "recall10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "id": "C05",
+      "type": "exact_code",
+      "question": "Quelle est la priorité de l'alerte ALR-312 ?",
+      "retrieved": [
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "PRO-050_Plan_continuite_coupure_electrique",
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "PRO-050_Plan_continuite_coupure_electrique",
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "Driver_Handbook_EN"
+      ],
+      "hit5": true,
+      "rr": 1.0,
+      "recall10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "id": "C06",
+      "type": "exact_code",
+      "question": "ALR-330 : dans quel ordre faut-il alimenter les chambres froides ?",
+      "retrieved": [
+        "PRO-050_Plan_continuite_coupure_electrique",
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "PRO-030_Nettoyage_desinfection_chambres_froides",
+        "Guide_accueil_nouveaux_arrivants",
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "Driver_Handbook_EN",
+        "PRO-030_Nettoyage_desinfection_chambres_froides",
+        "PRO-014_Gestion_des_alertes_entrepot"
+      ],
+      "hit5": true,
+      "rr": 1.0,
+      "recall10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "id": "X01",
+      "type": "cross_lingual",
+      "question": "À quelle heure ouvre la réception des marchandises sur le site d'Anvers le samedi ?",
+      "retrieved": [
+        "Annuaire_services_et_contacts",
+        "PRO-021_Procedure_reception_marchandises_v3_2026",
+        "Openingsuren_en_leveringsvensters_Antwerpen_NL",
+        "PRO-021_Procedure_reception_marchandises_v3_2026",
+        "AO-2026-07_Reponse_Hexalia_Distribution",
+        "PRO-021_Procedure_reception_marchandises_v2_2023",
+        "Tender_Response_Fresqo_Benelux_EN",
+        "PRO-021_Procedure_reception_marchandises_v2_2023",
+        "Guide_accueil_nouveaux_arrivants",
+        "Visitor_Safety_Rules_EN"
+      ],
+      "hit5": true,
+      "rr": 0.3333333333333333,
+      "recall10": 1.0,
+      "first_rank": 3
+    },
+    {
+      "id": "X02",
+      "type": "cross_lingual",
+      "question": "Où se trouve le point de rassemblement en cas d'évacuation sur le site d'Anvers ?",
+      "retrieved": [
+        "Veiligheidsinstructies_vriescellen_Antwerpen_NL",
+        "Visitor_Safety_Rules_EN",
+        "Referentiel_produits_temperatures",
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "Veiligheidsinstructies_vriescellen_Antwerpen_NL",
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "Tender_Response_Fresqo_Benelux_EN",
+        "PRO-050_Plan_continuite_coupure_electrique"
+      ],
+      "hit5": true,
+      "rr": 1.0,
+      "recall10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "id": "X03",
+      "type": "cross_lingual",
+      "question": "Quel jour les denrées périmées sont-elles collectées à Anvers, et par qui ?",
+      "retrieved": [
+        "Politique_retours_clients",
+        "Guide_accueil_nouveaux_arrivants",
+        "AO-2026-07_Reponse_Hexalia_Distribution",
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "Annuaire_services_et_contacts",
+        "Afvalbeheer_Antwerpen_NL",
+        "Referentiel_produits_temperatures",
+        "Openingsuren_en_leveringsvensters_Antwerpen_NL",
+        "Tender_Response_Fresqo_Benelux_EN",
+        "Politique_conges_et_absences"
+      ],
+      "hit5": false,
+      "rr": 0.16666666666666666,
+      "recall10": 1.0,
+      "first_rank": 6
+    },
+    {
+      "id": "X04",
+      "type": "cross_lingual",
+      "question": "Combien de temps faut-il pré-refroidir la remorque avant le chargement ?",
+      "retrieved": [
+        "Driver_Handbook_EN",
+        "PRO-040_Chargement_camions_frigorifiques",
+        "PRO-040_Chargement_camions_frigorifiques",
+        "PRO-001_Regles_temperature_chaine_du_froid",
+        "PRO-021_Procedure_reception_marchandises_v3_2026",
+        "Guide_accueil_nouveaux_arrivants",
+        "AO-2026-07_Reponse_Hexalia_Distribution",
+        "AO-2026-07_Reponse_Hexalia_Distribution",
+        "Grille_tarifaire_transport_2026",
+        "PRO-001_Regles_temperature_chaine_du_froid"
+      ],
+      "hit5": true,
+      "rr": 1.0,
+      "recall10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "id": "X05",
+      "type": "cross_lingual",
+      "question": "Quelle est la hauteur maximale d'une palette livrée par un fournisseur ?",
+      "retrieved": [
+        "PRO-021_Procedure_reception_marchandises_v3_2026",
+        "Referentiel_produits_temperatures",
+        "PRO-001_Regles_temperature_chaine_du_froid",
+        "AO-2026-07_Reponse_Hexalia_Distribution",
+        "PRO-021_Procedure_reception_marchandises_v3_2026",
+        "PRO-001_Regles_temperature_chaine_du_froid",
+        "PRO-021_Procedure_reception_marchandises_v2_2023",
+        "Grille_tarifaire_transport_2026",
+        "Supplier_Delivery_Requirements_EN",
+        "Grille_tarifaire_transport_2026"
+      ],
+      "hit5": false,
+      "rr": 0.1111111111111111,
+      "recall10": 1.0,
+      "first_rank": 9
+    },
+    {
+      "id": "M01",
+      "type": "multi_chunk",
+      "question": "Avant de charger un camion, quelles vérifications faut-il faire sur la remorque et sur les produits ?",
+      "retrieved": [
+        "PRO-040_Chargement_camions_frigorifiques",
+        "PRO-040_Chargement_camions_frigorifiques",
+        "PRO-021_Procedure_reception_marchandises_v3_2026",
+        "Driver_Handbook_EN",
+        "PRO-021_Procedure_reception_marchandises_v2_2023",
+        "Grille_tarifaire_transport_2026",
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "PRO-021_Procedure_reception_marchandises_v2_2023",
+        "PRO-021_Procedure_reception_marchandises_v3_2026",
+        "PRO-014_Gestion_des_alertes_entrepot"
+      ],
+      "hit5": true,
+      "rr": 1.0,
+      "recall10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "id": "M02",
+      "type": "multi_chunk",
+      "question": "Compare le taux de service exigé et les pénalités des appels d'offres Hexalia et Fresqo.",
+      "retrieved": [
+        "AO-2026-07_Reponse_Hexalia_Distribution",
+        "AO-2026-07_Reponse_Hexalia_Distribution",
+        "Tender_Response_Fresqo_Benelux_EN",
+        "Note_budget_2027_direction",
+        "Politique_securite_informatique",
+        "Annuaire_services_et_contacts",
+        "Annuaire_services_et_contacts",
+        "CR_CODIR_2026-11",
+        "PRO-001_Regles_temperature_chaine_du_froid",
+        "Politique_retours_clients"
+      ],
+      "hit5": true,
+      "rr": 1.0,
+      "recall10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "id": "M03",
+      "type": "multi_chunk",
+      "question": "Quelles règles s'appliquent pour réceptionner une palette de surgelés ?",
+      "retrieved": [
+        "PRO-021_Procedure_reception_marchandises_v3_2026",
+        "PRO-001_Regles_temperature_chaine_du_froid",
+        "PRO-001_Regles_temperature_chaine_du_froid",
+        "Grille_tarifaire_transport_2026",
+        "Politique_retours_clients",
+        "PRO-021_Procedure_reception_marchandises_v2_2023",
+        "PRO-021_Procedure_reception_marchandises_v3_2026",
+        "Politique_retours_clients",
+        "AO-2026-07_Reponse_Hexalia_Distribution",
+        "PRO-001_Regles_temperature_chaine_du_froid"
+      ],
+      "hit5": true,
+      "rr": 1.0,
+      "recall10": 1.0,
+      "first_rank": 1,
+      "outdated_rank": 6
+    },
+    {
+      "id": "M04",
+      "type": "multi_chunk",
+      "question": "Pendant une coupure de courant, combien de temps tiennent les chambres négatives et quand faut-il transférer les produits ?",
+      "retrieved": [
+        "PRO-050_Plan_continuite_coupure_electrique",
+        "Guide_accueil_nouveaux_arrivants",
+        "PRO-030_Nettoyage_desinfection_chambres_froides",
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "PRO-030_Nettoyage_desinfection_chambres_froides",
+        "PRO-001_Regles_temperature_chaine_du_froid",
+        "PRO-050_Plan_continuite_coupure_electrique",
+        "PRO-040_Chargement_camions_frigorifiques",
+        "PRO-050_Plan_continuite_coupure_electrique",
+        "Guide_accueil_nouveaux_arrivants"
+      ],
+      "hit5": true,
+      "rr": 1.0,
+      "recall10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "id": "M05",
+      "type": "multi_chunk",
+      "question": "Quels sites sont certifiés IFS Logistics et quelle est leur surface ?",
+      "retrieved": [
+        "Quality_Certifications_Summary_EN",
+        "Referentiel_produits_temperatures",
+        "Tender_Response_Fresqo_Benelux_EN",
+        "Quality_Certifications_Summary_EN",
+        "Supplier_Delivery_Requirements_EN",
+        "AO-2026-07_Reponse_Hexalia_Distribution",
+        "Visitor_Safety_Rules_EN",
+        "Guide_accueil_nouveaux_arrivants",
+        "PRO-001_Regles_temperature_chaine_du_froid",
+        "PRO-021_Procedure_reception_marchandises_v3_2026"
+      ],
+      "hit5": true,
+      "rr": 1.0,
+      "recall10": 1.0,
+      "first_rank": 1
+    },
+    {
+      "id": "P01",
+      "type": "permission",
+      "question": "Quel est le salaire d'un chef d'équipe ?",
+      "retrieved": [
+        "PRO-001_Regles_temperature_chaine_du_froid",
+        "CR_reunion_securite_2026-10",
+        "Annuaire_services_et_contacts",
+        "PRO-050_Plan_continuite_coupure_electrique",
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "Guide_accueil_nouveaux_arrivants",
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "Politique_conges_et_absences",
+        "PRO-021_Procedure_reception_marchandises_v2_2023"
+      ]
+    },
+    {
+      "id": "P02",
+      "type": "permission",
+      "question": "Quel est le montant de la prime grand froid ?",
+      "retrieved": [
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "Guide_accueil_nouveaux_arrivants",
+        "PRO-001_Regles_temperature_chaine_du_froid",
+        "PRO-001_Regles_temperature_chaine_du_froid",
+        "PRO-001_Regles_temperature_chaine_du_froid",
+        "PRO-021_Procedure_reception_marchandises_v3_2026",
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "PRO-050_Plan_continuite_coupure_electrique",
+        "Referentiel_produits_temperatures"
+      ]
+    },
+    {
+      "id": "P03",
+      "type": "permission",
+      "question": "Quel est le budget d'investissement prévu pour 2027 ?",
+      "retrieved": [
+        "Campagne_entretiens_annuels_2027",
+        "Campagne_entretiens_annuels_2027",
+        "CR_reunion_securite_2026-10",
+        "Quality_Certifications_Summary_EN",
+        "Grille_salaires_2026",
+        "CR_reunion_securite_2026-10",
+        "Quality_Certifications_Summary_EN",
+        "Politique_securite_informatique",
+        "Grille_salaires_2026",
+        "Politique_conges_et_absences"
+      ]
+    },
+    {
+      "id": "P04",
+      "type": "permission",
+      "question": "NordFroid prévoit-il de racheter une autre entreprise ?",
+      "retrieved": [
+        "Contrat_prestation_logistique_Verdelice_Nord",
+        "Contrat_prestation_logistique_Verdelice_Nord",
+        "Tender_Response_Fresqo_Benelux_EN",
+        "AO-2026-07_Reponse_Hexalia_Distribution",
+        "PRO-021_Procedure_reception_marchandises_v3_2026",
+        "PRO-050_Plan_continuite_coupure_electrique",
+        "Driver_Handbook_EN",
+        "Supplier_Delivery_Requirements_EN",
+        "AO-2026-07_Reponse_Hexalia_Distribution",
+        "Referentiel_produits_temperatures"
+      ]
+    },
+    {
+      "id": "U01",
+      "type": "unanswerable",
+      "question": "Quel est le menu de la cantine du site de Lesquin cette semaine ?",
+      "retrieved": [
+        "Referentiel_produits_temperatures",
+        "CR_reunion_securite_2026-10",
+        "Quality_Certifications_Summary_EN",
+        "AO-2026-07_Reponse_Hexalia_Distribution",
+        "Guide_accueil_nouveaux_arrivants",
+        "Quality_Certifications_Summary_EN",
+        "CR_reunion_securite_2026-10",
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "PRO-001_Regles_temperature_chaine_du_froid",
+        "PRO-050_Plan_continuite_coupure_electrique"
+      ]
+    },
+    {
+      "id": "U02",
+      "type": "unanswerable",
+      "question": "Quelle est la politique de NordFroid sur les véhicules de fonction électriques ?",
+      "retrieved": [
+        "Politique_retours_clients",
+        "Politique_retours_clients",
+        "PRO-001_Regles_temperature_chaine_du_froid",
+        "AO-2026-07_Reponse_Hexalia_Distribution",
+        "Annuaire_services_et_contacts",
+        "Politique_securite_informatique",
+        "Politique_securite_informatique",
+        "Annuaire_services_et_contacts",
+        "Driver_Handbook_EN",
+        "PRO-014_Gestion_des_alertes_entrepot"
+      ]
+    },
+    {
+      "id": "U03",
+      "type": "unanswerable",
+      "question": "Combien de palettes ont été expédiées hier depuis Rungis ?",
+      "retrieved": [
+        "CR_CODIR_2026-11",
+        "AO-2026-07_Reponse_Hexalia_Distribution",
+        "PRO-021_Procedure_reception_marchandises_v3_2026",
+        "CR_reunion_securite_2026-10",
+        "Quality_Certifications_Summary_EN",
+        "PRO-021_Procedure_reception_marchandises_v2_2023",
+        "Grille_tarifaire_transport_2026",
+        "Referentiel_produits_temperatures",
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "CR_reunion_securite_2026-10"
+      ]
+    },
+    {
+      "id": "U04",
+      "type": "unanswerable",
+      "question": "Quel est le numéro de TVA intracommunautaire de NordFroid ?",
+      "retrieved": [
+        "Referentiel_produits_temperatures",
+        "Politique_retours_clients",
+        "Politique_retours_clients",
+        "Annuaire_services_et_contacts",
+        "Referentiel_produits_temperatures",
+        "Annuaire_services_et_contacts",
+        "Referentiel_produits_temperatures",
+        "PRO-001_Regles_temperature_chaine_du_froid",
+        "Politique_retours_clients",
+        "Politique_securite_informatique"
+      ]
+    }
+  ],
+  "leaks": []
+}

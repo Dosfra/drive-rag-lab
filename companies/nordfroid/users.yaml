@@ -1,0 +1,24 @@
+# Simulated users. All names are fictional.
+# A user can read a document when one of their principals is in the document's allowed_principals.
+# Each Drive folder maps to one group: All -> group:all, Operations -> group:operations,
+# HR -> group:hr, Management -> group:management.
+
+folder_groups:
+  All: group:all
+  Operations: group:operations
+  HR: group:hr
+  Management: group:management
+
+users:
+  lea:
+    name: Léa Martin
+    role: Cheffe d'équipe quai, site de Lesquin
+    groups: [group:all, group:operations]
+  marc:
+    name: Marc Lefèvre
+    role: Chargé des ressources humaines
+    groups: [group:all, group:hr]
+  sofia:
+    name: Sofia Benali
+    role: Directrice des opérations, membre du comité de direction
+    groups: [group:all, group:operations, group:management]

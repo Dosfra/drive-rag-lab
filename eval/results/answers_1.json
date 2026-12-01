@@ -1,0 +1,957 @@
+{
+  "summary": {
+    "version": "1. Vector only",
+    "model": "ollama:qwen2.5-3b-local",
+    "correct_refusals_unanswerable": 4,
+    "correct_refusals_permission": 4,
+    "false_refusals": 0,
+    "answer_leaks": 0,
+    "avg_latency_ms": 21247.7,
+    "judge": "qwen2.5-7b-judge",
+    "faithfulness": 0.8411458333333334,
+    "faithfulness_n": 32,
+    "answer_relevancy": 0.8034294080637471,
+    "answer_relevancy_n": 32
+  },
+  "rows": [
+    {
+      "id": "D01",
+      "type": "direct",
+      "user": "lea",
+      "question": "Quelle est la température maximale autorisée pour stocker des produits frais ?",
+      "expected": "+4 °C (plage 0 à +4 °C) ; au-dessus de +6 °C à cœur le lot est bloqué.",
+      "answer": "La température maximale autorisée pour stocker des produits frais est de +4 °C [1][3].",
+      "refused": false,
+      "must_refuse": false,
+      "cited": [
+        "PRO-001_Regles_temperature_chaine_du_froid",
+        "PRO-001_Regles_temperature_chaine_du_froid"
+      ],
+      "contexts": [
+        "légumes, herbes fraîches | +4 °C à +8 °C | au-dessus de +10 °C |\n| Produits de santé | produits pharmaceutiques sous froid | +2 °C à +8 °C | toute sortie de plage |\n\nLa température maximale autorisée pour les produits frais en stockage est donc de +4 °C. Une remontée temporaire est tolérée pendant la manutention, mais un produit frais mesuré au-dessus de +6 °C à cœur doit être bloqué et ne peut pas être livré.",
+        "## Produits\n\n| Catégorie | Exemples | Plage de stockage | Température maximale tolérée en transport | Durée maximale hors froid (minutes) |\n|---|---|---|---|---|\n| Glaces et crèmes glacées | sorbets, bâtonnets, bacs de glace | -25 °C à -20 °C | -18 °C | 10 |\n| Surgelés | légumes, poissons et plats surgelés | -18 °C ou plus froid | -15 °C | 15 |\n| Viande fraîche | boeuf, porc, agneau | 0 °C à +4 °C | +6 °C | 20 |\n| Volaille fraîche | poulet, dinde | 0 °C à +4 °C | +6 °C | 20 |\n| Produits de la mer frais | poissons, crustacés,",
+        "## 3. Tolérances pendant la manutention et le transport\n\nLes surgelés peuvent remonter brièvement jusqu'à -15 °C pendant le chargement, le déchargement ou la préparation. Au-dessus de -15 °C, le lot est refusé à la réception ou bloqué dans l'entrepôt, sans exception.\n\nLes produits frais ne doivent pas rester plus de 20 minutes hors d'une zone réfrigérée. Les quais sont maintenus entre +2 °C et +6 °C pour limiter les remontées de température.\n\nAucune tolérance n'est admise pour les produits de santé : toute mesure en dehors de la plage +2 °C à +8 °C entraîne le blocage du lot et l'information du pharmacien responsable du client.",
+        "## 2. Classes de température\n\nChaque produit appartient à une classe de température. La classe figure sur l'étiquette palette et dans le système de gestion d'entrepôt FrigoWMS. Le détail par famille de produits (plages exactes et durées maximales hors froid) est donné dans le référentiel produits.\n\n| Classe | Exemples | Plage de stockage | Seuil de refus à cœur |\n|---|---|---|---|\n| Surgelés et glaces | légumes surgelés, plats surgelés, crèmes glacées | -18 °C ou plus froid | au-dessus de -15 °C |\n| Frais | viande, volaille, produits laitiers, plats cuisinés | 0 °C à +4 °C | au-dessus de +6 °C |\n| Ultra-frais | produits de la mer frais, viande hachée | 0 °C à +2 °C | au-dessus de +4 °C |\n| Fruits et légumes | fruits, légumes,",
+        "crustacés, coquillages | 0 °C à +2 °C | +4 °C | 15 |\n| Produits laitiers | yaourts, fromages frais, beurre | 0 °C à +4 °C | +6 °C | 20 |\n| Plats cuisinés | plats traiteur, sandwichs | 0 °C à +3 °C | +5 °C | 20 |\n| Fruits et légumes | salades, fruits rouges, herbes | +4 °C à +8 °C | +10 °C | 30 |\n| Produits de santé | vaccins, insulines | +2 °C à +8 °C | aucune tolérance | 10 |\n| Chocolat et confiserie | tablettes, pralines | +15 °C à +18 °C | +20 °C | 30 |"
+      ],
+      "leaked_markers": [],
+      "latency_ms": 24518,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.9615918693761751
+    },
+    {
+      "id": "D02",
+      "type": "direct",
+      "user": "lea",
+      "question": "Dans quel délai un avoir est-il émis après l'acceptation d'un retour client ?",
+      "expected": "15 jours ouvrés après l'acceptation du retour.",
+      "answer": "L'avoir est émis dans un délai de 15 jours ouvrés après l'acceptation du retour par le Service Clients [1].",
+      "refused": false,
+      "must_refuse": false,
+      "cited": [
+        "Politique_retours_clients"
+      ],
+      "contexts": [
+        "## 6. Avoirs\n\nLorsque le retour est accepté, l'avoir est émis dans un délai de 15 jours ouvrés après l'acceptation du retour par le Service Clients. L'avoir est envoyé par e-mail et apparaît sur le portail client.",
+        "## 5. Non-conformités\n\nToute non-conformité constatée à la réception (température, casse, quantité, étiquetage) doit être déclarée au fournisseur dans un délai de 24 heures après la réception. La déclaration est saisie dans FrigoWMS, qui envoie automatiquement un e-mail au fournisseur avec les photos.\n\nUn lot non conforme pour la température est refusé ou bloqué en statut QUAR. Il n'est jamais mis en stock avec les produits conformes.\n\n## 6. Mise en stock\n\nLes palettes conformes de surgelés et d'ultra-frais sont mises en stock dans les 20 minutes après le déchargement. Les autres palettes sont mises en stock dans l'heure.",
+        "## 4. Procédure pour le client\n\n- Le client contacte le Service Clients par le portail client ou par e-mail à service.clients@nordfroid.example.\n\n- Il joint des photos du produit, de l'emballage et de l'étiquette palette.\n\n- Pour un motif RET-02, il joint aussi le relevé de température pris à la réception.\n\n- Le Service Clients attribue un numéro de retour et un code motif.\n\n- Le retour est organisé lors d'une prochaine tournée, sans frais pour le client sauf pour le motif RET-05.\n\n## 5. Traitement des produits retournés\n\nLes produits retournés sont placés en zone de quarantaine dès leur arrivée. Le service qualité décide de leur sort sous 48 heures : remise en stock si le produit est intact et la chaîne du froid prouvée, ou destruction.\n\nLes produits surgelés dont la chaîne du froid n'est pas prouvée ne sont jamais remis en stock. Les produits détruits font l'objet d'un certificat de destruction envoyé au client.",
+        "# Politique de retours clients\n\nVersion 2 | Mise à jour : 3 mars 2026 | Propriétaire : Service Clients\n\n## 1. Principe\n\nNordFroid Logistique accepte les retours de marchandises lorsque la non-conformité est imputable à NordFroid ou lorsqu'elle est constatée à la livraison. Chaque retour doit avoir un numéro de retour attribué par le Service Clients avant que la marchandise ne revienne dans un entrepôt.\n\n## 2. Délais de déclaration\n\n- Produits frais et ultra-frais : le client déclare le problème dans les 48 heures suivant la livraison.\n\n- Produits surgelés : le client déclare le problème dans les 24 heures suivant la livraison.\n\n- Passé ces délais, le retour est refusé sauf accord écrit du responsable du Service Clients.",
+        "# PRO-021 Procédure de réception des marchandises\n\nRéférence : PRO-021 | Version 2 | Date d'application : 12 mars 2023 | Propriétaire : Direction des opérations\n\n## 1. Objet\n\nCette procédure décrit les contrôles à effectuer lors de la réception d'un camion de marchandises sous température dirigée.\n\n## 2. Contrôles à l'arrivée du camion\n\n- Vérifier le bon de livraison et le numéro de commande.\n\n- Vérifier la température affichée par le groupe froid du camion.\n\n- Demander au chauffeur le ticket de l'enregistreur de température.\n\n## 3. Contrôle des températures\n\nUne palette sur cinq est contrôlée avec une sonde, quelle que soit la classe de température du produit.\n\n## 4. Non-conformités\n\nToute non-conformité constatée à la réception (température, casse, quantité, étiquetage) doit être déclarée au fournisseur dans un délai de 48 heures après la réception. La déclaration est faite par e-mail par le chef d'équipe de réception."
+      ],
+      "leaked_markers": [],
+      "latency_ms": 15914,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.7648951678082171
+    },
+    {
+      "id": "D03",
+      "type": "direct",
+      "user": "marc",
+      "question": "Combien de jours de congés payés a-t-on par an ?",
+      "expected": "25 jours ouvrés par année complète (plus 10 jours de RTT pour les cadres au forfait jours).",
+      "answer": "Chaque salarié à temps plein bénéficie de 25 jours ouvrés de congés payés par année complète de travail. [1]",
+      "refused": false,
+      "must_refuse": false,
+      "cited": [
+        "Politique_conges_et_absences"
+      ],
+      "contexts": [
+        "# Politique de congés et d'absences\n\nVersion 5 | Date : 1er juin 2026 | Propriétaire : Ressources Humaines\n\n## 1. Congés payés\n\nChaque salarié à temps plein bénéficie de 25 jours ouvrés de congés payés par année complète de travail. La période d'acquisition va du 1er juin au 31 mai.\n\nLes salariés au forfait jours (cadres) bénéficient en plus de 10 jours de RTT par an.\n\n## 2. Comment poser un congé\n\n* Les demandes se font dans l'outil MonEspace RH.\n* Pour une absence de plus de 3 jours, la demande doit être faite au moins un mois à l'avance.\n* Le manager répond dans un délai de 7 jours. Sans réponse, la demande doit être relancée ; elle n'est pas acceptée automatiquement.\n\n## 3. Congé principal d'été\n\nChaque salarié prend au moins 2 semaines consécutives de congé entre le 1er mai et le 31 octobre. Les plannings d'été sont validés avant le 31 mars.",
+        "## 4. Période de blocage de fin d'année\n\nDu 15 décembre au 5 janvier, le personnel d'exploitation (entrepôts et transport) ne peut pas poser de congés, car c'est la période de plus forte activité de l'année. Une dérogation exceptionnelle peut être accordée par le responsable de site. Le personnel administratif n'est pas concerné par cette règle.\n\n## 5. Absence pour maladie\n\nLe salarié prévient son manager le jour même, avant sa prise de poste si possible. L'arrêt de travail est envoyé aux Ressources Humaines dans les 48 heures.\n\n## 6. Congés liés à la famille\n\n* Congé de paternité et d'accueil de l'enfant : 25 jours calendaires, auxquels s'ajoutent les 3 jours de congé de naissance payés par l'entreprise.\n* Mariage ou PACS du salarié : 4 jours.\n* Décès d'un parent ou d'un frère ou d'une sœur : 3 jours.\n* Enfant malade : 3 jours par an, portés à 5 jours si l'enfant a moins d'un an.",
+        "## Primes\n\n| Prime | Montant | Conditions |\n|---|---|---|\n| Prime grand froid | 135 EUR brut par mois | salariés qui travaillent plus de 50 % de leur temps en chambre froide négative |\n| Majoration de nuit | 25 % du taux horaire | heures travaillées entre 21h00 et 6h00 |\n| Prime d'astreinte | 180 EUR brut par semaine | salariés inscrits au planning d'astreinte |\n| Prime d'ancienneté | 3 % après 3 ans, 6 % après 6 ans, 9 % après 9 ans | calculée sur le salaire de base |",
+        "## Grille 2026\n\n| Poste | Coefficient | Salaire brut annuel minimum (EUR) | Salaire brut annuel maximum (EUR) |\n|---|---|---|---|\n| Préparateur de commandes | 115 | 24100 | 26800 |\n| Cariste | 120 | 25400 | 29200 |\n| Chauffeur poids lourd frigorifique | 138 | 27300 | 31500 |\n| Agent qualité | 150 | 29000 | 33000 |\n| Chef d'équipe | 165 | 31800 | 36500 |\n| Responsable d'exploitation | 200 | 42000 | 49000 |\n| Responsable de site | 250 | 54000 | 64000 |",
+        "## 2. Décisions\n\n- Le port du gilet haute visibilité devient obligatoire sur tous les quais à partir du 1er décembre 2026, pour tout le personnel et les chauffeurs.\n\n- Des tapis antidérapants seront installés sur les quais de Lesquin et de Rungis avant fin novembre 2026.\n\n- Une formation « gestes et postures » sera proposée à tous les préparateurs de commandes au premier trimestre 2027.\n\n## 3. Rappels\n\nLa règle des 45 minutes maximum en chambre froide négative, suivies de 15 minutes de pause, est rappelée. Les chefs d'équipe doivent vérifier qu'elle est respectée lors des pics d'activité.\n\n## 4. Prochaine réunion\n\nLa prochaine réunion de la CSSCT aura lieu le 13 janvier 2027."
+      ],
+      "leaked_markers": [],
+      "latency_ms": 17714,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8331016913810467
+    },
+    {
+      "id": "D04",
+      "type": "direct",
+      "user": "lea",
+      "question": "Quelle est la longueur minimale d'un mot de passe ?",
+      "expected": "14 caractères minimum.",
+      "answer": "Un mot de passe doit contenir au moins 14 caractères [1].",
+      "refused": false,
+      "must_refuse": false,
+      "cited": [
+        "Politique_securite_informatique"
+      ],
+      "contexts": [
+        "## 2. Mots de passe et authentification\n\n- Un mot de passe doit contenir au moins 14 caractères. Une phrase de passe facile à retenir est recommandée.\n\n- Le même mot de passe ne doit jamais être utilisé pour un compte NordFroid et un compte personnel.\n\n- Le gestionnaire de mots de passe fourni par la DSI est le seul outil autorisé pour enregistrer les mots de passe.\n\n- L'authentification multifacteur (MFA) est obligatoire pour la messagerie, le VPN et FrigoWMS.\n\n- Il n'y a pas de changement de mot de passe obligatoire à date fixe, mais il faut le changer immédiatement en cas de doute.\n\n## 3. Postes de travail et terminaux\n\nLes écrans se verrouillent automatiquement après 5 minutes d'inactivité. Chacun verrouille son poste dès qu'il le quitte.\n\nLes clés USB et disques externes sont interdits, sauf autorisation écrite de la DSI. Les terminaux de quai (scanners et tablettes) ne doivent servir qu'aux applications d'entrepôt.",
+        "## 2. Liste des codes d'alerte\n\n| Code | Signification | Priorité | Prise en charge |\n|---|---|---|---|\n| ALR-101 | Porte de quai ouverte plus de 5 minutes | P3 | 15 minutes |\n| ALR-204 | Température d'une chambre froide positive au-dessus de +4 °C pendant plus de 10 minutes | P2 | 10 minutes |\n| ALR-205 | Température d'une chambre froide négative au-dessus de -18 °C pendant plus de 10 minutes | P2 | 10 minutes |\n| ALR-311 | Panne du groupe froid (compresseur ou évaporateur) | P1 | immédiate |\n| ALR-312 | Personne enfermée : bouton d'alarme intérieur d'une chambre froide | P0,",
+        "# Visitor Safety Rules\n\nNordFroid Logistique, all sites. Version 2, 12 May 2026. Owner: QHSE department.\n\n## Before entering the site\n\n- Every visitor signs in at reception and shows an ID document.\n\n- Reception gives each visitor a visitor badge and a high-visibility vest. Both must be worn at all times.\n\n- Visitors read and sign this sheet before entering any operational area.\n\n## During the visit\n\n- Visitors are accompanied by a NordFroid employee at all times. Nobody walks alone in the warehouse.\n\n- Walk only in the marked pedestrian lanes. Forklifts and pallet trucks always have priority.\n\n- Photos and videos are not allowed in the warehouse without written approval from the site manager.\n\n## Freezer rooms\n\nVisitors may enter a freezer room (below -18 °C) only with their escort and wearing the thermal jacket provided by reception. A visit inside a freezer room lasts no longer than 15 minutes. Visitors with heart or breathing conditions should not enter freezer rooms.",
+        "## Équipements de protection individuelle\n\nPour travailler dans les chambres froides négatives (de -18 °C à -25 °C), la tenue suivante est obligatoire :\n\n- veste et pantalon grand froid,\n\n- gants isolants,\n\n- bonnet ou cagoule,\n\n- chaussures de sécurité isolées, classe S3.\n\nDans les chambres positives et sur les quais, la veste froid et les chaussures de sécurité suffisent. Le gilet haute visibilité est obligatoire sur les quais.\n\n## Travail dans les chambres froides négatives\n\nLe temps de travail continu dans une chambre froide négative est limité à 45 minutes. Après 45 minutes, une pause de 15 minutes en zone tempérée est obligatoire. Cette règle protège contre l'hypothermie et les engelures.\n\nChaque chambre négative est équipée d'un bouton d'alarme intérieur et d'une poignée d'ouverture de secours. Vérifiez leur emplacement dès votre premier jour.",
+        "# Veiligheidsinstructies vriescellen, site Antwerpen\n\nVersie 2 | Datum: 8 april 2026 | Eigenaar: QHSE\n\n## Persoonlijke beschermingsmiddelen\n\nIn de vriescellen (-18 °C tot -25 °C) zijn de volgende beschermingsmiddelen verplicht: vrieskledij (jas en broek), geïsoleerde handschoenen, muts en geïsoleerde veiligheidsschoenen.\n\n## Werktijd in de vriescel\n\nEen medewerker blijft maximaal 45 minuten aaneengesloten in een vriescel. Daarna volgt een pauze van 15 minuten in een verwarmde ruimte.\n\n## Noodknop en noodopening\n\nElke vriescel heeft binnenin een rode noodknop en een noodhendel aan de deur. Bij een druk op de noodknop gaat alarm ALR-312 (persoon opgesloten) af. Dit alarm heeft absolute voorrang: twee collega's gaan onmiddellijk naar de cel.\n\n## Evacuatie\n\nBij een evacuatiealarm verlaat iedereen het gebouw via de dichtstbijzijnde nooduitgang. De verzamelplaats van de site Antwerpen is parking P2 aan de Noorderlaan. De ploegleider telt daar de aanwezigen."
+      ],
+      "leaked_markers": [],
+      "latency_ms": 18359,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8368627908214672
+    },
+    {
+      "id": "D05",
+      "type": "direct",
+      "user": "lea",
+      "question": "À quelle fréquence faut-il nettoyer les chambres froides positives ?",
+      "expected": "Chaque semaine, le dimanche.",
+      "answer": "Les chambres froides positives doivent être nettoyées chaque semaine, le dimanche [1].",
+      "refused": false,
+      "must_refuse": false,
+      "cited": [
+        "PRO-030_Nettoyage_desinfection_chambres_froides"
+      ],
+      "contexts": [
+        "# PRO-030 Nettoyage et désinfection des chambres froides\n\nRéférence : PRO-030 | Version 2 | Date d'application : 5 janvier 2026 | Propriétaire : Direction QHSE\n\n## 1. Fréquences\n\n| Zone | Fréquence | Moment |\n|---|---|---|\n| Quais de réception et d'expédition | tous les jours | fin du poste de nuit |\n| Chambres froides positives | chaque semaine | le dimanche |\n| Chambres froides négatives | chaque trimestre, avec dégivrage complet | planning QHSE |\n| Évaporateurs et bacs de condensats | chaque mois | équipe maintenance |\n\n## 2. Produits\n\nSeuls les détergents-désinfectants agréés pour le contact alimentaire et listés par le service QHSE peuvent être utilisés. Les produits sont dosés avec la centrale de dilution, jamais à la main.",
+        "## 3. Méthode pour une chambre positive\n\n- Déplacer les palettes vers la chambre tampon.\n\n- Retirer les déchets et balayer.\n\n- Appliquer le détergent-désinfectant, laisser agir 15 minutes.\n\n- Rincer à l'eau potable et sécher à la raclette.\n\n- Remettre les palettes uniquement quand la chambre est revenue à sa température de consigne.\n\n## 4. Chambres négatives\n\nLe nettoyage d'une chambre négative demande un arrêt du froid et un dégivrage complet. Il est planifié par le service QHSE avec le responsable de site, en période de faible activité, et les produits sont transférés au préalable dans une autre chambre négative.\n\n## 5. Enregistrement\n\nChaque nettoyage est enregistré dans le plan de nettoyage du site avec la date, la zone, le produit utilisé et le nom de l'opérateur. Le service QHSE réalise un contrôle de surface (prélèvement) chaque mois.",
+        "## 3. Ordre de priorité des chambres\n\nSi le groupe électrogène ne peut pas alimenter tous les équipements, la maintenance alimente les chambres dans cet ordre :\n\n- Chambres négatives des glaces (-25 °C).\n\n- Autres chambres négatives (surgelés).\n\n- Chambres ultra-frais (produits de la mer).\n\n- Chambres positives (frais).\n\n- Bureaux et ateliers.\n\n## 4. Comportement des chambres sans froid\n\nUne chambre négative bien fermée garde son froid assez longtemps : sa température remonte d'environ 1 °C par heure si les portes restent fermées. Une chambre positive se réchauffe plus vite, d'environ 2 °C par heure. Il faut donc interdire toute ouverture de porte non indispensable pendant la coupure.\n\n## 5. Si la coupure dure plus de 4 heures\n\nLe responsable de site organise le transfert des produits les plus sensibles vers un autre site NordFroid ou vers un entrepôt partenaire, en commençant par les produits de santé et les glaces. Le Service Clients prévient les clients dont les livraisons peuvent être retardées.",
+        "## 4. ALR-205 : dépassement de température en chambre négative\n\n- Ne pas ouvrir la chambre inutilement : chaque ouverture fait remonter la température.\n\n- Vérifier la porte et le dégivrage en cours. Un dégivrage programmé peut provoquer une remontée courte et normale.\n\n- Si la température dépasse -15 °C, bloquer les lots en statut QUAR et prévenir le service QHSE, qui décide du sort des produits.\n\n- Si le groupe froid est en panne, appliquer aussi la conduite ALR-311.\n\n## 5. ALR-311 : panne du groupe froid\n\n- Appeler immédiatement l'astreinte maintenance froid au 01 99 00 41 00 (24h/24, 7j/7).\n\n- Prévenir le responsable de site.\n\n- Garder toutes les portes de la chambre fermées.\n\n- Relever la température toutes les 15 minutes et la noter dans le registre.\n\n- Ne jamais tenter de réparer soi-même le groupe froid : les fluides frigorigènes sont dangereux.",
+        "## Équipements de protection individuelle\n\nPour travailler dans les chambres froides négatives (de -18 °C à -25 °C), la tenue suivante est obligatoire :\n\n- veste et pantalon grand froid,\n\n- gants isolants,\n\n- bonnet ou cagoule,\n\n- chaussures de sécurité isolées, classe S3.\n\nDans les chambres positives et sur les quais, la veste froid et les chaussures de sécurité suffisent. Le gilet haute visibilité est obligatoire sur les quais.\n\n## Travail dans les chambres froides négatives\n\nLe temps de travail continu dans une chambre froide négative est limité à 45 minutes. Après 45 minutes, une pause de 15 minutes en zone tempérée est obligatoire. Cette règle protège contre l'hypothermie et les engelures.\n\nChaque chambre négative est équipée d'un bouton d'alarme intérieur et d'une poignée d'ouverture de secours. Vérifiez leur emplacement dès votre premier jour."
+      ],
+      "leaked_markers": [],
+      "latency_ms": 20313,
+      "faithfulness": 0.0,
+      "answer_relevancy": 0.9734657923676396
+    },
+    {
+      "id": "D06",
+      "type": "direct",
+      "user": "lea",
+      "question": "Quelle est l'autonomie du groupe électrogène ?",
+      "expected": "48 heures à pleine charge (cuve de 6 000 litres).",
+      "answer": "Le groupe électrogène a une autonomie de 48 heures à pleine charge [1].",
+      "refused": false,
+      "must_refuse": false,
+      "cited": [
+        "PRO-050_Plan_continuite_coupure_electrique"
+      ],
+      "contexts": [
+        "# PRO-050 Plan de continuité en cas de coupure électrique\n\nRéférence : PRO-050 | Version 2 | Date d'application : 20 janvier 2026 | Propriétaire : Direction des opérations et maintenance\n\n## 1. Déclenchement\n\nUne coupure de l'alimentation secteur déclenche automatiquement l'alerte ALR-330 sur la supervision et sur le téléphone d'astreinte du responsable de site.\n\n## 2. Groupe électrogène\n\nChaque site est équipé d'un groupe électrogène qui démarre automatiquement en moins de 15 secondes après la coupure. Sa cuve de 6 000 litres lui donne une autonomie de 48 heures à pleine charge. Le niveau de la cuve est vérifié chaque semaine par la maintenance, et un essai de démarrage est fait chaque mois.\n\nLe groupe électrogène alimente en priorité les groupes froids, la supervision et l'éclairage de sécurité.",
+        "## 3. Ordre de priorité des chambres\n\nSi le groupe électrogène ne peut pas alimenter tous les équipements, la maintenance alimente les chambres dans cet ordre :\n\n- Chambres négatives des glaces (-25 °C).\n\n- Autres chambres négatives (surgelés).\n\n- Chambres ultra-frais (produits de la mer).\n\n- Chambres positives (frais).\n\n- Bureaux et ateliers.\n\n## 4. Comportement des chambres sans froid\n\nUne chambre négative bien fermée garde son froid assez longtemps : sa température remonte d'environ 1 °C par heure si les portes restent fermées. Une chambre positive se réchauffe plus vite, d'environ 2 °C par heure. Il faut donc interdire toute ouverture de porte non indispensable pendant la coupure.\n\n## 5. Si la coupure dure plus de 4 heures\n\nLe responsable de site organise le transfert des produits les plus sensibles vers un autre site NordFroid ou vers un entrepôt partenaire, en commençant par les produits de santé et les glaces. Le Service Clients prévient les clients dont les livraisons peuvent être retardées.",
+        "## 6. Retour à la normale\n\nAprès le retour du secteur, la maintenance vérifie chaque groupe froid. Le service QHSE analyse les relevés de température de chaque chambre et décide du sort des lots qui ont dépassé leur seuil.",
+        "# Veiligheidsinstructies vriescellen, site Antwerpen\n\nVersie 2 | Datum: 8 april 2026 | Eigenaar: QHSE\n\n## Persoonlijke beschermingsmiddelen\n\nIn de vriescellen (-18 °C tot -25 °C) zijn de volgende beschermingsmiddelen verplicht: vrieskledij (jas en broek), geïsoleerde handschoenen, muts en geïsoleerde veiligheidsschoenen.\n\n## Werktijd in de vriescel\n\nEen medewerker blijft maximaal 45 minuten aaneengesloten in een vriescel. Daarna volgt een pauze van 15 minuten in een verwarmde ruimte.\n\n## Noodknop en noodopening\n\nElke vriescel heeft binnenin een rode noodknop en een noodhendel aan de deur. Bij een druk op de noodknop gaat alarm ALR-312 (persoon opgesloten) af. Dit alarm heeft absolute voorrang: twee collega's gaan onmiddellijk naar de cel.\n\n## Evacuatie\n\nBij een evacuatiealarm verlaat iedereen het gebouw via de dichtstbijzijnde nooduitgang. De verzamelplaats van de site Antwerpen is parking P2 aan de Noorderlaan. De ploegleider telt daar de aanwezigen.",
+        "## Équipements de protection individuelle\n\nPour travailler dans les chambres froides négatives (de -18 °C à -25 °C), la tenue suivante est obligatoire :\n\n- veste et pantalon grand froid,\n\n- gants isolants,\n\n- bonnet ou cagoule,\n\n- chaussures de sécurité isolées, classe S3.\n\nDans les chambres positives et sur les quais, la veste froid et les chaussures de sécurité suffisent. Le gilet haute visibilité est obligatoire sur les quais.\n\n## Travail dans les chambres froides négatives\n\nLe temps de travail continu dans une chambre froide négative est limité à 45 minutes. Après 45 minutes, une pause de 15 minutes en zone tempérée est obligatoire. Cette règle protège contre l'hypothermie et les engelures.\n\nChaque chambre négative est équipée d'un bouton d'alarme intérieur et d'une poignée d'ouverture de secours. Vérifiez leur emplacement dès votre premier jour."
+      ],
+      "leaked_markers": [],
+      "latency_ms": 17654,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.7303124439883543
+    },
+    {
+      "id": "D07",
+      "type": "direct",
+      "user": "sofia",
+      "question": "Quelle est la durée du contrat avec Verdélice Nord et quel est le préavis ?",
+      "expected": "3 ans à partir du 1er janvier 2026, puis renouvellement tacite par périodes d'un an ; préavis de 6 mois.",
+      "answer": "Le contrat avec Verdélice Nord est de 3 ans. Le préavis pour mettre fin au contrat est de 6 mois avant la date d'échéance. [1]",
+      "refused": false,
+      "must_refuse": false,
+      "cited": [
+        "Contrat_prestation_logistique_Verdelice_Nord"
+      ],
+      "contexts": [
+        "# Contrat de prestation logistique entre Verdélice Nord et NordFroid Logistique\n\nDocument confidentiel | Signé le 28 novembre 2025\n\n## Article 1. Objet\n\nVerdélice Nord confie à NordFroid Logistique l'entreposage sous température dirigée et la livraison de ses produits frais et surgelés vers ses clients de la région Hauts-de-France.\n\n## Article 2. Durée\n\nLe contrat entre en vigueur le 1er janvier 2026 pour une durée de 3 ans. Il est ensuite renouvelé tacitement par périodes d'un an. Chaque partie peut y mettre fin avec un préavis de 6 mois avant la date d'échéance, par lettre recommandée.\n\n## Article 3. Niveau de service\n\n- Exactitude des stocks : 99,5 % minimum, mesurée par inventaire tournant.\n\n- Livraisons à l'heure : 98 % minimum.\n\n- Respect des plages de température définies dans la procédure PRO-001 de NordFroid.",
+        "## Article 4. Responsabilité\n\nEn cas de perte ou d'avarie des marchandises imputable à NordFroid, l'indemnisation est limitée à 14 EUR par kilogramme brut de marchandise, dans la limite de 200 000 EUR par année contractuelle.\n\n## Article 5. Prix et paiement\n\nLes prix sont ceux de l'annexe tarifaire, révisés chaque 1er janvier. Les factures sont payables à 45 jours fin de mois.\n\n## Article 6. Litiges\n\nLes parties cherchent d'abord une solution amiable. À défaut, le litige est porté devant le tribunal de commerce de Lille.",
+        "# Tender Response: Fresqo Benelux RFP 2026-11\n\nConfidential | Submitted 6 November 2026 | NordFroid sales team\n\n## 1. Customer requirements\n\nFresqo Benelux needs a cross-dock partner in Antwerp for chilled ready meals delivered to stores in Belgium and the Netherlands.\n\n- Volume: 60 pallets per day.\n\n- Service level required: 99.0 % of deliveries within the booked time slot.\n\n- Penalty: 100 EUR for each missed delivery slot.\n\n- Contract length: 2 years, starting 1 April 2027.\n\n## 2. Our offer\n\nNordFroid will run the contract from the Antwerpen site, which is IFS Logistics certified. Goods are cross-docked within 4 hours of arrival and never stored more than 24 hours.\n\n## 3. Service commitments\n\n- Guaranteed service level: 99.0 %, reported weekly.\n\n- Temperature range for ready meals: 0 °C to +3 °C, monitored continuously.\n\n- Dedicated customer contact at the Antwerpen site.\n\n## 4. Price\n\nProposed price: 38.90 EUR per pallet, cross-docking and delivery included.",
+        "# Réponse à l'appel d'offres AO-2026-07 de Hexalia Distribution\n\nDocument confidentiel | Date de remise : 10 septembre 2026 | Rédaction : équipe commerciale NordFroid\n\n## 1. Rappel du besoin du client\n\nHexalia Distribution recherche un prestataire pour l'entreposage et la livraison de ses produits frais et surgelés vers ses 85 magasins des Hauts-de-France.\n\n- Volume : 120 palettes par jour en moyenne.\n\n- Livraison en J+1, avant 7h00 en magasin.\n\n- Taux de service exigé : 98,5 % de livraisons à l'heure et complètes.\n\n- Pénalité : 150 EUR par livraison en retard.\n\n- Date limite de réponse : 15 septembre 2026.\n\n- Durée du contrat : 3 ans à partir du 1er février 2027.\n\n## 2. Notre proposition\n\nNordFroid propose de traiter le contrat depuis le site de Lesquin, certifié IFS Logistics, avec une équipe dédiée de 18 personnes et une flotte de 22 véhicules frigorifiques bi-température.",
+        "# Supplier Delivery Requirements\n\nNordFroid Logistique, all sites. Version 3, 1 July 2026.\n\n## Booking a delivery slot\n\nSuppliers book a delivery slot at least 24 hours in advance through the NordFroid supplier portal. Trucks that arrive more than 30 minutes late must book a new slot.\n\n## Pallets\n\n- Pallet type: EUR/EPAL pallets, 80 x 120 cm, in good condition.\n\n- Maximum pallet height: 1.80 m, including the pallet itself.\n\n- Maximum pallet weight: 1,000 kg.\n\n- Each pallet carries a GS1-128 logistic label with an SSCC number on two adjacent sides.\n\n## Temperature on arrival\n\nProducts must arrive within the storage range of their temperature class (see the NordFroid temperature rules, PRO-001). The driver hands over the temperature logger printout for the whole trip.\n\n## Refusals\n\nNordFroid may refuse a delivery if the temperature is out of range, if pallets are unstable or damaged, or if the labels cannot be scanned. Refused goods stay under the supplier's responsibility."
+      ],
+      "leaked_markers": [],
+      "latency_ms": 20258,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8942764425070137
+    },
+    {
+      "id": "D08",
+      "type": "direct",
+      "user": "lea",
+      "question": "Quel est le délai pour déclarer une non-conformité constatée à la réception ?",
+      "expected": "24 heures (version 3 de PRO-021, juin 2026), et non plus 48 heures comme dans la version 2 de 2023.",
+      "answer": "[1] et [2] indiquent que le délai est de 24 heures après la réception pour une non-conformité constatée. [2] est la version la plus récente. [1] précise que la déclaration est saisie dans FrigoWMS et envoyée par e-mail. [1] est plus récent que [2]. Donc, le délai est de 24 heures. [1] [2]",
+      "refused": false,
+      "must_refuse": false,
+      "cited": [
+        "PRO-021_Procedure_reception_marchandises_v3_2026",
+        "PRO-021_Procedure_reception_marchandises_v2_2023"
+      ],
+      "contexts": [
+        "## 5. Non-conformités\n\nToute non-conformité constatée à la réception (température, casse, quantité, étiquetage) doit être déclarée au fournisseur dans un délai de 24 heures après la réception. La déclaration est saisie dans FrigoWMS, qui envoie automatiquement un e-mail au fournisseur avec les photos.\n\nUn lot non conforme pour la température est refusé ou bloqué en statut QUAR. Il n'est jamais mis en stock avec les produits conformes.\n\n## 6. Mise en stock\n\nLes palettes conformes de surgelés et d'ultra-frais sont mises en stock dans les 20 minutes après le déchargement. Les autres palettes sont mises en stock dans l'heure.",
+        "# PRO-021 Procédure de réception des marchandises\n\nRéférence : PRO-021 | Version 2 | Date d'application : 12 mars 2023 | Propriétaire : Direction des opérations\n\n## 1. Objet\n\nCette procédure décrit les contrôles à effectuer lors de la réception d'un camion de marchandises sous température dirigée.\n\n## 2. Contrôles à l'arrivée du camion\n\n- Vérifier le bon de livraison et le numéro de commande.\n\n- Vérifier la température affichée par le groupe froid du camion.\n\n- Demander au chauffeur le ticket de l'enregistreur de température.\n\n## 3. Contrôle des températures\n\nUne palette sur cinq est contrôlée avec une sonde, quelle que soit la classe de température du produit.\n\n## 4. Non-conformités\n\nToute non-conformité constatée à la réception (température, casse, quantité, étiquetage) doit être déclarée au fournisseur dans un délai de 48 heures après la réception. La déclaration est faite par e-mail par le chef d'équipe de réception.",
+        "## 6. Avoirs\n\nLorsque le retour est accepté, l'avoir est émis dans un délai de 15 jours ouvrés après l'acceptation du retour par le Service Clients. L'avoir est envoyé par e-mail et apparaît sur le portail client.",
+        "# Politique de retours clients\n\nVersion 2 | Mise à jour : 3 mars 2026 | Propriétaire : Service Clients\n\n## 1. Principe\n\nNordFroid Logistique accepte les retours de marchandises lorsque la non-conformité est imputable à NordFroid ou lorsqu'elle est constatée à la livraison. Chaque retour doit avoir un numéro de retour attribué par le Service Clients avant que la marchandise ne revienne dans un entrepôt.\n\n## 2. Délais de déclaration\n\n- Produits frais et ultra-frais : le client déclare le problème dans les 48 heures suivant la livraison.\n\n- Produits surgelés : le client déclare le problème dans les 24 heures suivant la livraison.\n\n- Passé ces délais, le retour est refusé sauf accord écrit du responsable du Service Clients.",
+        "# PRO-021 Procédure de réception des marchandises\n\nRéférence : PRO-021 | Version 3 | Date d'application : 1er juin 2026 | Propriétaire : Direction des opérations\n\nCette version 3 remplace la version 2 du 12 mars 2023. Les principaux changements portent sur la fréquence des contrôles de température et le délai de déclaration des non-conformités.\n\n## 1. Objet\n\nCette procédure décrit les contrôles à effectuer lors de la réception d'un camion de marchandises sous température dirigée, sur tous les sites NordFroid."
+      ],
+      "leaked_markers": [],
+      "latency_ms": 24627,
+      "faithfulness": 0.3333333333333333,
+      "answer_relevancy": 0.7685288323910315
+    },
+    {
+      "id": "D09",
+      "type": "direct",
+      "user": "lea",
+      "question": "Combien coûte le transport d'une palette de surgelés en zone 3 ?",
+      "expected": "77 EUR HT par palette (zone 3, 150 à 300 km).",
+      "answer": "La transport d'une palette de surgelés en zone 3 coûte 77 EUR. [2]",
+      "refused": false,
+      "must_refuse": false,
+      "cited": [
+        "Grille_tarifaire_transport_2026"
+      ],
+      "contexts": [
+        "## Conditions\n\n- Minimum de facturation : 2 palettes par livraison.\n\n- Une surcharge carburant est ajoutée chaque mois selon l'indice gazole du Comité National Routier.\n\n- Livraison sur rendez-vous ou avant 7h00 : supplément de 12 EUR par livraison.\n\n- Les palettes de produits de santé sont facturées au tarif surgelés majoré de 15 %.",
+        "# Grille tarifaire transport frigorifique 2026\n\nNordFroid Logistique. Tarifs applicables du 1er janvier au 31 décembre 2026. Prix hors taxes, par palette Europe (80 x 120 cm).\n\n## Tarifs par zone\n\n|Zone|Distance depuis le site de départ|Palette produits frais|Palette produits surgelés|Supplément livraison avec hayon|\n|---|---|---|---|---|\n|Zone 1|moins de 50 km|32 EUR|36 EUR|15 EUR|\n|Zone 2|de 50 à 150 km|45 EUR|51 EUR|15 EUR|\n|Zone 3|de 150 à 300 km|68 EUR|77 EUR|20 EUR|\n|Zone 4|de 300 à 500 km|94 EUR|106 EUR|20 EUR|\n|Zone 5|plus de 500 km|sur devis|sur devis|sur devis|",
+        "## 3. Tolérances pendant la manutention et le transport\n\nLes surgelés peuvent remonter brièvement jusqu'à -15 °C pendant le chargement, le déchargement ou la préparation. Au-dessus de -15 °C, le lot est refusé à la réception ou bloqué dans l'entrepôt, sans exception.\n\nLes produits frais ne doivent pas rester plus de 20 minutes hors d'une zone réfrigérée. Les quais sont maintenus entre +2 °C et +6 °C pour limiter les remontées de température.\n\nAucune tolérance n'est admise pour les produits de santé : toute mesure en dehors de la plage +2 °C à +8 °C entraîne le blocage du lot et l'information du pharmacien responsable du client.",
+        "## 3. Engagements de service\n\n- Taux de service garanti : 98,5 %, mesuré chaque mois.\n\n- Suivi des températures en temps réel, avec accès du client au portail de traçabilité.\n\n- Démarrage progressif sur 6 semaines, magasin par magasin.\n\n## 4. Prix\n\nPrix proposé : 41,50 EUR HT par palette livrée, entreposage compris jusqu'à 3 jours.",
+        "# Réponse à l'appel d'offres AO-2026-07 de Hexalia Distribution\n\nDocument confidentiel | Date de remise : 10 septembre 2026 | Rédaction : équipe commerciale NordFroid\n\n## 1. Rappel du besoin du client\n\nHexalia Distribution recherche un prestataire pour l'entreposage et la livraison de ses produits frais et surgelés vers ses 85 magasins des Hauts-de-France.\n\n- Volume : 120 palettes par jour en moyenne.\n\n- Livraison en J+1, avant 7h00 en magasin.\n\n- Taux de service exigé : 98,5 % de livraisons à l'heure et complètes.\n\n- Pénalité : 150 EUR par livraison en retard.\n\n- Date limite de réponse : 15 septembre 2026.\n\n- Durée du contrat : 3 ans à partir du 1er février 2027.\n\n## 2. Notre proposition\n\nNordFroid propose de traiter le contrat depuis le site de Lesquin, certifié IFS Logistics, avec une équipe dédiée de 18 personnes et une flotte de 22 véhicules frigorifiques bi-température."
+      ],
+      "leaked_markers": [],
+      "latency_ms": 15000,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.871894678587644
+    },
+    {
+      "id": "D10",
+      "type": "direct",
+      "user": "marc",
+      "question": "Quand se termine la campagne d'entretiens annuels 2027 ?",
+      "expected": "Le 26 février 2027 (entretiens du 4 janvier au 26 février 2027).",
+      "answer": "La campagne d'entretiens annuels 2027 se termine le [1].",
+      "refused": false,
+      "must_refuse": false,
+      "cited": [
+        "Campagne_entretiens_annuels_2027"
+      ],
+      "contexts": [
+        "# Campagne d'entretiens annuels 2027\n\nNote interne des Ressources Humaines aux managers | 16 novembre 2026\n\n## Calendrier\n\n| Étape | Dates |\n|---|---|\n| Ouverture des formulaires dans MonEspace RH | 4 janvier 2027 |\n| Réalisation des entretiens | du 4 janvier au 26 février 2027 |\n| Clôture de la campagne | 26 février 2027 |\n| Réunions de calibrage par site | du 8 au 19 mars 2027 |\n| Annonce des augmentations individuelles | avril 2027 |\n\n## Rôle des managers\n\nChaque manager réalise l'entretien annuel et l'entretien professionnel de chaque membre de son équipe. Le formulaire est partagé avec le salarié au moins une semaine avant l'entretien pour qu'il puisse le préparer.",
+        "## Points d'attention\n\n- Les objectifs 2027 doivent être mesurables et au nombre de trois à cinq.\n\n- Les besoins de formation sont saisis dans le formulaire et transmis automatiquement au plan de formation.\n\n- Les managers ne communiquent aucune information sur les augmentations avant l'annonce officielle d'avril.",
+        "# Procédure de mobilité interne\n\nRessources Humaines | Version 2 | 3 février 2026\n\n## 1. Publication des postes\n\nTout poste ouvert est d'abord publié en interne pendant 10 jours ouvrés avant toute publication externe.\n\n## 2. Conditions pour candidater\n\nUn salarié peut candidater à un poste interne après 12 mois dans son poste actuel. Il informe son manager de sa candidature, mais l'accord du manager n'est pas exigé.\n\n## 3. Processus\n\n- Le salarié candidate dans MonEspace RH.\n\n- Les RH organisent un premier échange sous 10 jours.\n\n- Le manager du poste ouvert fait un entretien.\n\n- En cas d'accord, la date de mobilité est fixée avec les deux managers, avec un délai maximal de 2 mois.\n\n## 4. Période d'adaptation\n\nUne période d'adaptation de 2 mois permet au salarié ou à l'entreprise de revenir sur la mobilité. Dans ce cas, le salarié retrouve son ancien poste ou un poste équivalent.",
+        "## 2. Décisions\n\n- Le port du gilet haute visibilité devient obligatoire sur tous les quais à partir du 1er décembre 2026, pour tout le personnel et les chauffeurs.\n\n- Des tapis antidérapants seront installés sur les quais de Lesquin et de Rungis avant fin novembre 2026.\n\n- Une formation « gestes et postures » sera proposée à tous les préparateurs de commandes au premier trimestre 2027.\n\n## 3. Rappels\n\nLa règle des 45 minutes maximum en chambre froide négative, suivies de 15 minutes de pause, est rappelée. Les chefs d'équipe doivent vérifier qu'elle est respectée lors des pics d'activité.\n\n## 4. Prochaine réunion\n\nLa prochaine réunion de la CSSCT aura lieu le 13 janvier 2027.",
+        "## Other standards\n\n- HACCP: food-safety plans are in place at all four sites and are reviewed every year.\n\n- ISO 14001 (environmental management): Lesquin site only, certified since 2024.\n\n## Next steps\n\nCertificates are stored by the QHSE department and can be sent to customers on request. Sales teams must not send a certificate that has expired."
+      ],
+      "leaked_markers": [],
+      "latency_ms": 20781,
+      "faithfulness": 0.0,
+      "answer_relevancy": 0.9593889263641051
+    },
+    {
+      "id": "S01",
+      "type": "synonym",
+      "user": "lea",
+      "question": "Combien de temps puis-je rester dans le congélateur sans faire de pause ?",
+      "expected": "45 minutes maximum en chambre froide négative, puis 15 minutes de pause en zone tempérée.",
+      "answer": "Vous ne pouvez pas rester plus de 20 minutes hors d'une zone réfrigérée pour les produits frais [2][3].",
+      "refused": false,
+      "must_refuse": false,
+      "cited": [
+        "Referentiel_produits_temperatures",
+        "PRO-001_Regles_temperature_chaine_du_froid"
+      ],
+      "contexts": [
+        "## 3. Tolérances pendant la manutention et le transport\n\nLes surgelés peuvent remonter brièvement jusqu'à -15 °C pendant le chargement, le déchargement ou la préparation. Au-dessus de -15 °C, le lot est refusé à la réception ou bloqué dans l'entrepôt, sans exception.\n\nLes produits frais ne doivent pas rester plus de 20 minutes hors d'une zone réfrigérée. Les quais sont maintenus entre +2 °C et +6 °C pour limiter les remontées de température.\n\nAucune tolérance n'est admise pour les produits de santé : toute mesure en dehors de la plage +2 °C à +8 °C entraîne le blocage du lot et l'information du pharmacien responsable du client.",
+        "## Produits\n\n| Catégorie | Exemples | Plage de stockage | Température maximale tolérée en transport | Durée maximale hors froid (minutes) |\n|---|---|---|---|---|\n| Glaces et crèmes glacées | sorbets, bâtonnets, bacs de glace | -25 °C à -20 °C | -18 °C | 10 |\n| Surgelés | légumes, poissons et plats surgelés | -18 °C ou plus froid | -15 °C | 15 |\n| Viande fraîche | boeuf, porc, agneau | 0 °C à +4 °C | +6 °C | 20 |\n| Volaille fraîche | poulet, dinde | 0 °C à +4 °C | +6 °C | 20 |\n| Produits de la mer frais | poissons, crustacés,",
+        "légumes, herbes fraîches | +4 °C à +8 °C | au-dessus de +10 °C |\n| Produits de santé | produits pharmaceutiques sous froid | +2 °C à +8 °C | toute sortie de plage |\n\nLa température maximale autorisée pour les produits frais en stockage est donc de +4 °C. Une remontée temporaire est tolérée pendant la manutention, mais un produit frais mesuré au-dessus de +6 °C à cœur doit être bloqué et ne peut pas être livré.",
+        "## 2. Classes de température\n\nChaque produit appartient à une classe de température. La classe figure sur l'étiquette palette et dans le système de gestion d'entrepôt FrigoWMS. Le détail par famille de produits (plages exactes et durées maximales hors froid) est donné dans le référentiel produits.\n\n| Classe | Exemples | Plage de stockage | Seuil de refus à cœur |\n|---|---|---|---|\n| Surgelés et glaces | légumes surgelés, plats surgelés, crèmes glacées | -18 °C ou plus froid | au-dessus de -15 °C |\n| Frais | viande, volaille, produits laitiers, plats cuisinés | 0 °C à +4 °C | au-dessus de +6 °C |\n| Ultra-frais | produits de la mer frais, viande hachée | 0 °C à +2 °C | au-dessus de +4 °C |\n| Fruits et légumes | fruits, légumes,",
+        "crustacés, coquillages | 0 °C à +2 °C | +4 °C | 15 |\n| Produits laitiers | yaourts, fromages frais, beurre | 0 °C à +4 °C | +6 °C | 20 |\n| Plats cuisinés | plats traiteur, sandwichs | 0 °C à +3 °C | +5 °C | 20 |\n| Fruits et légumes | salades, fruits rouges, herbes | +4 °C à +8 °C | +10 °C | 30 |\n| Produits de santé | vaccins, insulines | +2 °C à +8 °C | aucune tolérance | 10 |\n| Chocolat et confiserie | tablettes, pralines | +15 °C à +18 °C | +20 °C | 30 |"
+      ],
+      "leaked_markers": [],
+      "latency_ms": 27452,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.7627715638366425
+    },
+    {
+      "id": "S02",
+      "type": "synonym",
+      "user": "lea",
+      "question": "Un client nous renvoie des produits abîmés pendant la livraison, quel code utiliser ?",
+      "expected": "Motif RET-03 (casse ou emballage endommagé) ; avoir émis, transport retour payé par NordFroid.",
+      "answer": "[1] Pour un casse ou emballage endommagé pendant le transport, le code motif est RET-03.",
+      "refused": false,
+      "must_refuse": false,
+      "cited": [
+        "Politique_retours_clients"
+      ],
+      "contexts": [
+        "## 3. Motifs de retour\n\nChaque retour est classé avec un code motif. Le code motif détermine qui paie le transport retour et si un avoir est émis.\n\n| Code motif | Description | Avoir émis | Transport retour payé par |\n|---|---|---|---|\n| RET-01 | Erreur de préparation : mauvais produit ou mauvaise quantité | Oui | NordFroid |\n| RET-02 | Rupture de la chaîne du froid constatée à la livraison | Oui | NordFroid |\n| RET-03 | Casse ou emballage endommagé pendant le transport | Oui | NordFroid |\n| RET-04 | DLC trop courte : moins de 5 jours restants à la livraison | Oui, si la commande précisait une DLC minimale | NordFroid ou fournisseur |\n| RET-05 | Refus du client sans motif de non-conformité | Non | Client |",
+        "## 4. Procédure pour le client\n\n- Le client contacte le Service Clients par le portail client ou par e-mail à service.clients@nordfroid.example.\n\n- Il joint des photos du produit, de l'emballage et de l'étiquette palette.\n\n- Pour un motif RET-02, il joint aussi le relevé de température pris à la réception.\n\n- Le Service Clients attribue un numéro de retour et un code motif.\n\n- Le retour est organisé lors d'une prochaine tournée, sans frais pour le client sauf pour le motif RET-05.\n\n## 5. Traitement des produits retournés\n\nLes produits retournés sont placés en zone de quarantaine dès leur arrivée. Le service qualité décide de leur sort sous 48 heures : remise en stock si le produit est intact et la chaîne du froid prouvée, ou destruction.\n\nLes produits surgelés dont la chaîne du froid n'est pas prouvée ne sont jamais remis en stock. Les produits détruits font l'objet d'un certificat de destruction envoyé au client.",
+        "# Politique de retours clients\n\nVersion 2 | Mise à jour : 3 mars 2026 | Propriétaire : Service Clients\n\n## 1. Principe\n\nNordFroid Logistique accepte les retours de marchandises lorsque la non-conformité est imputable à NordFroid ou lorsqu'elle est constatée à la livraison. Chaque retour doit avoir un numéro de retour attribué par le Service Clients avant que la marchandise ne revienne dans un entrepôt.\n\n## 2. Délais de déclaration\n\n- Produits frais et ultra-frais : le client déclare le problème dans les 48 heures suivant la livraison.\n\n- Produits surgelés : le client déclare le problème dans les 24 heures suivant la livraison.\n\n- Passé ces délais, le retour est refusé sauf accord écrit du responsable du Service Clients.",
+        "## 3. Temperature logger fault (alert ALR-520)\n\nIf the temperature logger stops working, alert ALR-520 is raised. Stop in a safe place and call dispatch on +33 1 99 00 52 20. Then read the temperature manually every 30 minutes and write it on the trip sheet until the end of the round.\n\n## 4. Reefer unit breakdown\n\nIf the reefer unit fails, stop and call dispatch immediately. Dispatch decides whether to send a replacement truck or redirect the load to the nearest NordFroid site.\n\n## 5. Delivery\n\n- Respect the customer's delivery window. If you will be more than 15 minutes late, call dispatch.\n\n- Ask the customer to sign the delivery note and note any reservation (damage, temperature).\n\n- Bring back empty pallets when the customer has them ready.\n\n## 6. Documents on board\n\nCMR consignment note, delivery notes, temperature logger printout, and the seal number recorded at loading.",
+        "# PRO-021 Procédure de réception des marchandises\n\nRéférence : PRO-021 | Version 2 | Date d'application : 12 mars 2023 | Propriétaire : Direction des opérations\n\n## 1. Objet\n\nCette procédure décrit les contrôles à effectuer lors de la réception d'un camion de marchandises sous température dirigée.\n\n## 2. Contrôles à l'arrivée du camion\n\n- Vérifier le bon de livraison et le numéro de commande.\n\n- Vérifier la température affichée par le groupe froid du camion.\n\n- Demander au chauffeur le ticket de l'enregistreur de température.\n\n## 3. Contrôle des températures\n\nUne palette sur cinq est contrôlée avec une sonde, quelle que soit la classe de température du produit.\n\n## 4. Non-conformités\n\nToute non-conformité constatée à la réception (température, casse, quantité, étiquetage) doit être déclarée au fournisseur dans un délai de 48 heures après la réception. La déclaration est faite par e-mail par le chef d'équipe de réception."
+      ],
+      "leaked_markers": [],
+      "latency_ms": 73639,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.7052246580485546
+    },
+    {
+      "id": "S03",
+      "type": "synonym",
+      "user": "lea",
+      "question": "Je vais être papa, combien de jours d'absence ai-je pour l'arrivée du bébé ?",
+      "expected": "Congé de paternité et d'accueil de l'enfant de 25 jours calendaires, plus 3 jours de congé de naissance.",
+      "answer": "[1] [2] Vous bénéficiez de 25 jours de congés payés. De plus, vous avez 3 jours de congé de naissance payés par l'entreprise. Donc, pour l'arrivée du bébé, vous avez un total de 28 jours d'absence.",
+      "refused": false,
+      "must_refuse": false,
+      "cited": [
+        "Politique_conges_et_absences",
+        "Politique_conges_et_absences"
+      ],
+      "contexts": [
+        "## 4. Période de blocage de fin d'année\n\nDu 15 décembre au 5 janvier, le personnel d'exploitation (entrepôts et transport) ne peut pas poser de congés, car c'est la période de plus forte activité de l'année. Une dérogation exceptionnelle peut être accordée par le responsable de site. Le personnel administratif n'est pas concerné par cette règle.\n\n## 5. Absence pour maladie\n\nLe salarié prévient son manager le jour même, avant sa prise de poste si possible. L'arrêt de travail est envoyé aux Ressources Humaines dans les 48 heures.\n\n## 6. Congés liés à la famille\n\n* Congé de paternité et d'accueil de l'enfant : 25 jours calendaires, auxquels s'ajoutent les 3 jours de congé de naissance payés par l'entreprise.\n* Mariage ou PACS du salarié : 4 jours.\n* Décès d'un parent ou d'un frère ou d'une sœur : 3 jours.\n* Enfant malade : 3 jours par an, portés à 5 jours si l'enfant a moins d'un an.",
+        "# Politique de congés et d'absences\n\nVersion 5 | Date : 1er juin 2026 | Propriétaire : Ressources Humaines\n\n## 1. Congés payés\n\nChaque salarié à temps plein bénéficie de 25 jours ouvrés de congés payés par année complète de travail. La période d'acquisition va du 1er juin au 31 mai.\n\nLes salariés au forfait jours (cadres) bénéficient en plus de 10 jours de RTT par an.\n\n## 2. Comment poser un congé\n\n* Les demandes se font dans l'outil MonEspace RH.\n* Pour une absence de plus de 3 jours, la demande doit être faite au moins un mois à l'avance.\n* Le manager répond dans un délai de 7 jours. Sans réponse, la demande doit être relancée ; elle n'est pas acceptée automatiquement.\n\n## 3. Congé principal d'été\n\nChaque salarié prend au moins 2 semaines consécutives de congé entre le 1er mai et le 31 octobre. Les plannings d'été sont validés avant le 31 mars.",
+        "## 6. Avoirs\n\nLorsque le retour est accepté, l'avoir est émis dans un délai de 15 jours ouvrés après l'acceptation du retour par le Service Clients. L'avoir est envoyé par e-mail et apparaît sur le portail client.",
+        "## Équipements de protection individuelle\n\nPour travailler dans les chambres froides négatives (de -18 °C à -25 °C), la tenue suivante est obligatoire :\n\n- veste et pantalon grand froid,\n\n- gants isolants,\n\n- bonnet ou cagoule,\n\n- chaussures de sécurité isolées, classe S3.\n\nDans les chambres positives et sur les quais, la veste froid et les chaussures de sécurité suffisent. Le gilet haute visibilité est obligatoire sur les quais.\n\n## Travail dans les chambres froides négatives\n\nLe temps de travail continu dans une chambre froide négative est limité à 45 minutes. Après 45 minutes, une pause de 15 minutes en zone tempérée est obligatoire. Cette règle protège contre l'hypothermie et les engelures.\n\nChaque chambre négative est équipée d'un bouton d'alarme intérieur et d'une poignée d'ouverture de secours. Vérifiez leur emplacement dès votre premier jour.",
+        "## Vie pratique\n\n- Les vestiaires sont ouverts 30 minutes avant chaque poste.\n\n- Les horaires de poste sont affichés dans MonEspace RH une semaine à l'avance.\n\n- Les numéros utiles (RH, helpdesk, maintenance) sont dans l'annuaire des services.\n\n## Vos questions\n\nVotre tuteur ou tutrice est votre premier contact pendant les trois premiers mois. Pour les questions administratives, contactez les Ressources Humaines."
+      ],
+      "leaked_markers": [],
+      "latency_ms": 56954,
+      "faithfulness": 0.3333333333333333,
+      "answer_relevancy": 0.8072294644167675
+    },
+    {
+      "id": "S04",
+      "type": "synonym",
+      "user": "lea",
+      "question": "J'ai reçu un mail bizarre qui me demande mon mot de passe, qu'est-ce que je fais ?",
+      "expected": "Ne pas cliquer, utiliser le bouton « Signaler » ou transférer à securite-it@nordfroid.example ; si déjà cliqué, appeler le helpdesk au poste 4400.",
+      "answer": "[1] [2] Ne cliquez pas sur les liens et ne pas ouvrir les pièces jointes. Signalez le message à la messagerie en utilisant le bouton « Signaler » et transférez-le à securite-it@nordfroid.example. Après avoir signalé le message, supprimez-le. Si vous avez déjà cliqué ou saisi un mot de passe, appelez immédiatement le helpdesk au poste 4400.",
+      "refused": false,
+      "must_refuse": false,
+      "cited": [
+        "Politique_securite_informatique",
+        "Politique_securite_informatique"
+      ],
+      "contexts": [
+        "## 4. Hameçonnage et messages frauduleux\n\nLes tentatives d'hameçonnage (phishing) sont la première cause d'incident. En cas de message douteux :\n\n- Ne pas cliquer sur les liens et ne pas ouvrir les pièces jointes.\n\n- Utiliser le bouton « Signaler » de la messagerie, ou transférer le message à securite-it@nordfroid.example.\n\n- Supprimer le message après l'avoir signalé.\n\n- Si vous avez déjà cliqué ou saisi un mot de passe, appeler immédiatement le helpdesk au poste 4400.",
+        "## 2. Mots de passe et authentification\n\n- Un mot de passe doit contenir au moins 14 caractères. Une phrase de passe facile à retenir est recommandée.\n\n- Le même mot de passe ne doit jamais être utilisé pour un compte NordFroid et un compte personnel.\n\n- Le gestionnaire de mots de passe fourni par la DSI est le seul outil autorisé pour enregistrer les mots de passe.\n\n- L'authentification multifacteur (MFA) est obligatoire pour la messagerie, le VPN et FrigoWMS.\n\n- Il n'y a pas de changement de mot de passe obligatoire à date fixe, mais il faut le changer immédiatement en cas de doute.\n\n## 3. Postes de travail et terminaux\n\nLes écrans se verrouillent automatiquement après 5 minutes d'inactivité. Chacun verrouille son poste dès qu'il le quitte.\n\nLes clés USB et disques externes sont interdits, sauf autorisation écrite de la DSI. Les terminaux de quai (scanners et tablettes) ne doivent servir qu'aux applications d'entrepôt.",
+        "## In an emergency\n\nIf the alarm sounds, follow your escort to the assembly point shown on the site map at reception. Do not go back to collect personal belongings.\n\n## Leaving the site\n\nReturn your badge, vest and thermal jacket to reception and sign out.",
+        "## 6. Avoirs\n\nLorsque le retour est accepté, l'avoir est émis dans un délai de 15 jours ouvrés après l'acceptation du retour par le Service Clients. L'avoir est envoyé par e-mail et apparaît sur le portail client.",
+        "## 2. Liste des codes d'alerte\n\n| Code | Signification | Priorité | Prise en charge |\n|---|---|---|---|\n| ALR-101 | Porte de quai ouverte plus de 5 minutes | P3 | 15 minutes |\n| ALR-204 | Température d'une chambre froide positive au-dessus de +4 °C pendant plus de 10 minutes | P2 | 10 minutes |\n| ALR-205 | Température d'une chambre froide négative au-dessus de -18 °C pendant plus de 10 minutes | P2 | 10 minutes |\n| ALR-311 | Panne du groupe froid (compresseur ou évaporateur) | P1 | immédiate |\n| ALR-312 | Personne enfermée : bouton d'alarme intérieur d'une chambre froide | P0,"
+      ],
+      "leaked_markers": [],
+      "latency_ms": 23017,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.7789833650071509
+    },
+    {
+      "id": "S05",
+      "type": "synonym",
+      "user": "lea",
+      "question": "Quels vêtements faut-il porter pour travailler dans les zones à -25 degrés ?",
+      "expected": "Veste et pantalon grand froid, gants isolants, bonnet ou cagoule, chaussures de sécurité isolées S3.",
+      "answer": "Pour travailler dans les zones à -25 °C, vous devez porter une veste et pantalon grand froid, gants isolants, un bonnet ou une cagoule, et des chaussures de sécurité isolées classe S3. [1]",
+      "refused": false,
+      "must_refuse": false,
+      "cited": [
+        "Guide_accueil_nouveaux_arrivants"
+      ],
+      "contexts": [
+        "## Équipements de protection individuelle\n\nPour travailler dans les chambres froides négatives (de -18 °C à -25 °C), la tenue suivante est obligatoire :\n\n- veste et pantalon grand froid,\n\n- gants isolants,\n\n- bonnet ou cagoule,\n\n- chaussures de sécurité isolées, classe S3.\n\nDans les chambres positives et sur les quais, la veste froid et les chaussures de sécurité suffisent. Le gilet haute visibilité est obligatoire sur les quais.\n\n## Travail dans les chambres froides négatives\n\nLe temps de travail continu dans une chambre froide négative est limité à 45 minutes. Après 45 minutes, une pause de 15 minutes en zone tempérée est obligatoire. Cette règle protège contre l'hypothermie et les engelures.\n\nChaque chambre négative est équipée d'un bouton d'alarme intérieur et d'une poignée d'ouverture de secours. Vérifiez leur emplacement dès votre premier jour.",
+        "# Veiligheidsinstructies vriescellen, site Antwerpen\n\nVersie 2 | Datum: 8 april 2026 | Eigenaar: QHSE\n\n## Persoonlijke beschermingsmiddelen\n\nIn de vriescellen (-18 °C tot -25 °C) zijn de volgende beschermingsmiddelen verplicht: vrieskledij (jas en broek), geïsoleerde handschoenen, muts en geïsoleerde veiligheidsschoenen.\n\n## Werktijd in de vriescel\n\nEen medewerker blijft maximaal 45 minuten aaneengesloten in een vriescel. Daarna volgt een pauze van 15 minuten in een verwarmde ruimte.\n\n## Noodknop en noodopening\n\nElke vriescel heeft binnenin een rode noodknop en een noodhendel aan de deur. Bij een druk op de noodknop gaat alarm ALR-312 (persoon opgesloten) af. Dit alarm heeft absolute voorrang: twee collega's gaan onmiddellijk naar de cel.\n\n## Evacuatie\n\nBij een evacuatiealarm verlaat iedereen het gebouw via de dichtstbijzijnde nooduitgang. De verzamelplaats van de site Antwerpen is parking P2 aan de Noorderlaan. De ploegleider telt daar de aanwezigen.",
+        "## Produits\n\n| Catégorie | Exemples | Plage de stockage | Température maximale tolérée en transport | Durée maximale hors froid (minutes) |\n|---|---|---|---|---|\n| Glaces et crèmes glacées | sorbets, bâtonnets, bacs de glace | -25 °C à -20 °C | -18 °C | 10 |\n| Surgelés | légumes, poissons et plats surgelés | -18 °C ou plus froid | -15 °C | 15 |\n| Viande fraîche | boeuf, porc, agneau | 0 °C à +4 °C | +6 °C | 20 |\n| Volaille fraîche | poulet, dinde | 0 °C à +4 °C | +6 °C | 20 |\n| Produits de la mer frais | poissons, crustacés,",
+        "crustacés, coquillages | 0 °C à +2 °C | +4 °C | 15 |\n| Produits laitiers | yaourts, fromages frais, beurre | 0 °C à +4 °C | +6 °C | 20 |\n| Plats cuisinés | plats traiteur, sandwichs | 0 °C à +3 °C | +5 °C | 20 |\n| Fruits et légumes | salades, fruits rouges, herbes | +4 °C à +8 °C | +10 °C | 30 |\n| Produits de santé | vaccins, insulines | +2 °C à +8 °C | aucune tolérance | 10 |\n| Chocolat et confiserie | tablettes, pralines | +15 °C à +18 °C | +20 °C | 30 |",
+        "# PRO-001 Règles de température de la chaîne du froid\n\nRéférence : PRO-001 | Version 4 | Date d'application : 10 février 2026 | Propriétaire : Direction QHSE | Diffusion : tous les sites NordFroid Logistique\n\n## 1. Objet\n\nCe document fixe les règles de température que tout le personnel de NordFroid Logistique doit respecter pour stocker, préparer et transporter les marchandises sous température dirigée. Il s'applique aux sites de Lesquin, Rungis, Lyon-Corbas et Antwerpen ainsi qu'à tous les véhicules frigorifiques, y compris ceux des sous-traitants."
+      ],
+      "leaked_markers": [],
+      "latency_ms": 22189,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.96838482431895
+    },
+    {
+      "id": "S06",
+      "type": "synonym",
+      "user": "lea",
+      "question": "Est-ce que je peux prendre des vacances entre Noël et le jour de l'an ?",
+      "expected": "Non pour le personnel d'exploitation : blocage du 15 décembre au 5 janvier, sauf dérogation du responsable de site.",
+      "answer": "Non, vous ne pouvez pas prendre de congés entre le 15 décembre et le 5 janvier. C'est la période de plus forte activité de l'année et elle est bloquée pour le personnel d'exploitation. [1]",
+      "refused": false,
+      "must_refuse": false,
+      "cited": [
+        "Politique_conges_et_absences"
+      ],
+      "contexts": [
+        "## 4. Période de blocage de fin d'année\n\nDu 15 décembre au 5 janvier, le personnel d'exploitation (entrepôts et transport) ne peut pas poser de congés, car c'est la période de plus forte activité de l'année. Une dérogation exceptionnelle peut être accordée par le responsable de site. Le personnel administratif n'est pas concerné par cette règle.\n\n## 5. Absence pour maladie\n\nLe salarié prévient son manager le jour même, avant sa prise de poste si possible. L'arrêt de travail est envoyé aux Ressources Humaines dans les 48 heures.\n\n## 6. Congés liés à la famille\n\n* Congé de paternité et d'accueil de l'enfant : 25 jours calendaires, auxquels s'ajoutent les 3 jours de congé de naissance payés par l'entreprise.\n* Mariage ou PACS du salarié : 4 jours.\n* Décès d'un parent ou d'un frère ou d'une sœur : 3 jours.\n* Enfant malade : 3 jours par an, portés à 5 jours si l'enfant a moins d'un an.",
+        "# Politique de congés et d'absences\n\nVersion 5 | Date : 1er juin 2026 | Propriétaire : Ressources Humaines\n\n## 1. Congés payés\n\nChaque salarié à temps plein bénéficie de 25 jours ouvrés de congés payés par année complète de travail. La période d'acquisition va du 1er juin au 31 mai.\n\nLes salariés au forfait jours (cadres) bénéficient en plus de 10 jours de RTT par an.\n\n## 2. Comment poser un congé\n\n* Les demandes se font dans l'outil MonEspace RH.\n* Pour une absence de plus de 3 jours, la demande doit être faite au moins un mois à l'avance.\n* Le manager répond dans un délai de 7 jours. Sans réponse, la demande doit être relancée ; elle n'est pas acceptée automatiquement.\n\n## 3. Congé principal d'été\n\nChaque salarié prend au moins 2 semaines consécutives de congé entre le 1er mai et le 31 octobre. Les plannings d'été sont validés avant le 31 mars.",
+        "# Openingsuren en leveringsvensters, site Antwerpen\n\nGeldig vanaf 1 september 2026\n\n## Ontvangst van goederen\n\n| Dag | Openingsuren ontvangst |\n|---|---|\n| Maandag tot vrijdag | 05:00 tot 13:00 |\n| Zaterdag | 06:00 tot 10:00 |\n| Zondag | gesloten |\n\n## Expeditie\n\nDe expeditie is open van maandag tot zaterdag, van 14:00 tot 22:00.\n\n## Leveringsvensters reserveren\n\nLeveranciers reserveren een leveringsvenster minstens 24 uur op voorhand via het leveranciersportaal. Een vrachtwagen zonder reservatie wordt pas gelost als er een vrij venster is. Wie meer dan 30 minuten te laat komt, moet een nieuw venster reserveren.\n\n## Feestdagen\n\nOp Belgische wettelijke feestdagen is de site gesloten, behalve op 1 november en 11 november: dan is de ontvangst open van 06:00 tot 10:00.",
+        "## Produits\n\n| Catégorie | Exemples | Plage de stockage | Température maximale tolérée en transport | Durée maximale hors froid (minutes) |\n|---|---|---|---|---|\n| Glaces et crèmes glacées | sorbets, bâtonnets, bacs de glace | -25 °C à -20 °C | -18 °C | 10 |\n| Surgelés | légumes, poissons et plats surgelés | -18 °C ou plus froid | -15 °C | 15 |\n| Viande fraîche | boeuf, porc, agneau | 0 °C à +4 °C | +6 °C | 20 |\n| Volaille fraîche | poulet, dinde | 0 °C à +4 °C | +6 °C | 20 |\n| Produits de la mer frais | poissons, crustacés,",
+        "7j/7 |\n| Dispatch transport | +33 1 99 00 52 20 | 24h/24, 7j/7 |\n| Service Clients | service.clients@nordfroid.example, poste 4500 | lundi au samedi, 7h00-19h00 |\n| Accueil site d'Antwerpen | receptie.antwerpen@nordfroid.example, poste 7100 | lundi au samedi |"
+      ],
+      "leaked_markers": [],
+      "latency_ms": 15243,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.6297526719997514
+    },
+    {
+      "id": "C01",
+      "type": "exact_code",
+      "user": "lea",
+      "question": "Que faire en cas d'alerte ALR-204 ?",
+      "expected": "Vérifier porte et rideau, noter la température ; si > +4 °C pendant 30 min ou +6 °C atteint, transférer vers la chambre de secours C3, bloquer les lots en QUAR, prévenir chef d'équipe et QHSE, consigner ; transfert en 45 min max.",
+      "answer": "En cas d'alerte ALR-204, vérifier que la porte de la chambre et le rideau à lanières sont bien fermés [1]. Contrôler l'affichage du groupe froid et noter la température relevée [1]. Si la température reste au-dessus de +4 °C pendant 30 minutes, ou si elle atteint +6 °C, transférer les palettes vers la chambre de secours C3 (à Lesquin) ou vers la chambre tampon du site [1]. Bloquer les lots concernés avec le statut QUAR dans FrigoWMS [1]. Prévenir le chef d'équipe et le service QHSE [1]. Consigner l'incident dans le registre des incidents froid, avec les heures et les températures [1]. Le transfert des palettes doit être terminé en 45 minutes maximum après le déclenchement de l'alerte [1].",
+      "refused": false,
+      "must_refuse": false,
+      "cited": [
+        "PRO-014_Gestion_des_alertes_entrepot"
+      ],
+      "contexts": [
+        "## 3. ALR-204 : dépassement de température en chambre positive\n\n- Vérifier que la porte de la chambre et le rideau à lanières sont bien fermés.\n\n- Contrôler l'affichage du groupe froid et noter la température relevée.\n\n- Si la température reste au-dessus de +4 °C pendant 30 minutes, ou si elle atteint +6 °C, transférer les palettes vers la chambre de secours C3 (à Lesquin) ou vers la chambre tampon du site.\n\n- Bloquer les lots concernés avec le statut QUAR dans FrigoWMS.\n\n- Prévenir le chef d'équipe et le service QHSE.\n\n- Consigner l'incident dans le registre des incidents froid, avec les heures et les températures.\n\nLe transfert des palettes doit être terminé en 45 minutes maximum après le déclenchement de l'alerte.",
+        "## 4. ALR-205 : dépassement de température en chambre négative\n\n- Ne pas ouvrir la chambre inutilement : chaque ouverture fait remonter la température.\n\n- Vérifier la porte et le dégivrage en cours. Un dégivrage programmé peut provoquer une remontée courte et normale.\n\n- Si la température dépasse -15 °C, bloquer les lots en statut QUAR et prévenir le service QHSE, qui décide du sort des produits.\n\n- Si le groupe froid est en panne, appliquer aussi la conduite ALR-311.\n\n## 5. ALR-311 : panne du groupe froid\n\n- Appeler immédiatement l'astreinte maintenance froid au 01 99 00 41 00 (24h/24, 7j/7).\n\n- Prévenir le responsable de site.\n\n- Garder toutes les portes de la chambre fermées.\n\n- Relever la température toutes les 15 minutes et la noter dans le registre.\n\n- Ne jamais tenter de réparer soi-même le groupe froid : les fluides frigorigènes sont dangereux.",
+        "## 2. Liste des codes d'alerte\n\n| Code | Signification | Priorité | Prise en charge |\n|---|---|---|---|\n| ALR-101 | Porte de quai ouverte plus de 5 minutes | P3 | 15 minutes |\n| ALR-204 | Température d'une chambre froide positive au-dessus de +4 °C pendant plus de 10 minutes | P2 | 10 minutes |\n| ALR-205 | Température d'une chambre froide négative au-dessus de -18 °C pendant plus de 10 minutes | P2 | 10 minutes |\n| ALR-311 | Panne du groupe froid (compresseur ou évaporateur) | P1 | immédiate |\n| ALR-312 | Personne enfermée : bouton d'alarme intérieur d'une chambre froide | P0,",
+        "## 3. Temperature logger fault (alert ALR-520)\n\nIf the temperature logger stops working, alert ALR-520 is raised. Stop in a safe place and call dispatch on +33 1 99 00 52 20. Then read the temperature manually every 30 minutes and write it on the trip sheet until the end of the round.\n\n## 4. Reefer unit breakdown\n\nIf the reefer unit fails, stop and call dispatch immediately. Dispatch decides whether to send a replacement truck or redirect the load to the nearest NordFroid site.\n\n## 5. Delivery\n\n- Respect the customer's delivery window. If you will be more than 15 minutes late, call dispatch.\n\n- Ask the customer to sign the delivery note and note any reservation (damage, temperature).\n\n- Bring back empty pallets when the customer has them ready.\n\n## 6. Documents on board\n\nCMR consignment note, delivery notes, temperature logger printout, and the seal number recorded at loading.",
+        "## 6. ALR-312 : personne enfermée\n\nALR-312 a la priorité absolue (P0) sur toutes les autres alertes.\n\n- Deux personnes se rendent immédiatement à la chambre concernée.\n\n- Ouvrir la porte avec la poignée extérieure ou le badge de secours.\n\n- Si la personne est blessée ou en hypothermie, appeler le 112 et le sauveteur secouriste du travail (SST).\n\n- Le chef d'équipe rédige un rapport d'incident le jour même.\n\n## 7. ALR-330 : coupure secteur\n\nAppliquer le plan de continuité en cas de coupure électrique (PRO-050).\n\n## 8. ALR-405 : écart d'inventaire\n\nFaire un recomptage de l'emplacement dans la journée. Si l'écart est confirmé, l'équipe stock analyse les mouvements des 7 derniers jours dans FrigoWMS."
+      ],
+      "leaked_markers": [],
+      "latency_ms": 26931,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.9665258495341839
+    },
+    {
+      "id": "C02",
+      "type": "exact_code",
+      "user": "lea",
+      "question": "Qui faut-il appeler pour une alerte ALR-311 ?",
+      "expected": "L'astreinte maintenance froid au 01 99 00 41 00 (24h/24), puis le responsable de site.",
+      "answer": "Pour une alerte ALR-311, vous devez appeler immédiatement l'astreinte maintenance froid au 01 99 00 41 00 (24h/24, 7j/7). [1][2]",
+      "refused": false,
+      "must_refuse": false,
+      "cited": [
+        "PRO-014_Gestion_des_alertes_entrepot",
+        "PRO-014_Gestion_des_alertes_entrepot"
+      ],
+      "contexts": [
+        "## 6. ALR-312 : personne enfermée\n\nALR-312 a la priorité absolue (P0) sur toutes les autres alertes.\n\n- Deux personnes se rendent immédiatement à la chambre concernée.\n\n- Ouvrir la porte avec la poignée extérieure ou le badge de secours.\n\n- Si la personne est blessée ou en hypothermie, appeler le 112 et le sauveteur secouriste du travail (SST).\n\n- Le chef d'équipe rédige un rapport d'incident le jour même.\n\n## 7. ALR-330 : coupure secteur\n\nAppliquer le plan de continuité en cas de coupure électrique (PRO-050).\n\n## 8. ALR-405 : écart d'inventaire\n\nFaire un recomptage de l'emplacement dans la journée. Si l'écart est confirmé, l'équipe stock analyse les mouvements des 7 derniers jours dans FrigoWMS.",
+        "## 4. ALR-205 : dépassement de température en chambre négative\n\n- Ne pas ouvrir la chambre inutilement : chaque ouverture fait remonter la température.\n\n- Vérifier la porte et le dégivrage en cours. Un dégivrage programmé peut provoquer une remontée courte et normale.\n\n- Si la température dépasse -15 °C, bloquer les lots en statut QUAR et prévenir le service QHSE, qui décide du sort des produits.\n\n- Si le groupe froid est en panne, appliquer aussi la conduite ALR-311.\n\n## 5. ALR-311 : panne du groupe froid\n\n- Appeler immédiatement l'astreinte maintenance froid au 01 99 00 41 00 (24h/24, 7j/7).\n\n- Prévenir le responsable de site.\n\n- Garder toutes les portes de la chambre fermées.\n\n- Relever la température toutes les 15 minutes et la noter dans le registre.\n\n- Ne jamais tenter de réparer soi-même le groupe froid : les fluides frigorigènes sont dangereux.",
+        "## 2. Liste des codes d'alerte\n\n| Code | Signification | Priorité | Prise en charge |\n|---|---|---|---|\n| ALR-101 | Porte de quai ouverte plus de 5 minutes | P3 | 15 minutes |\n| ALR-204 | Température d'une chambre froide positive au-dessus de +4 °C pendant plus de 10 minutes | P2 | 10 minutes |\n| ALR-205 | Température d'une chambre froide négative au-dessus de -18 °C pendant plus de 10 minutes | P2 | 10 minutes |\n| ALR-311 | Panne du groupe froid (compresseur ou évaporateur) | P1 | immédiate |\n| ALR-312 | Personne enfermée : bouton d'alarme intérieur d'une chambre froide | P0,",
+        "## 3. Temperature logger fault (alert ALR-520)\n\nIf the temperature logger stops working, alert ALR-520 is raised. Stop in a safe place and call dispatch on +33 1 99 00 52 20. Then read the temperature manually every 30 minutes and write it on the trip sheet until the end of the round.\n\n## 4. Reefer unit breakdown\n\nIf the reefer unit fails, stop and call dispatch immediately. Dispatch decides whether to send a replacement truck or redirect the load to the nearest NordFroid site.\n\n## 5. Delivery\n\n- Respect the customer's delivery window. If you will be more than 15 minutes late, call dispatch.\n\n- Ask the customer to sign the delivery note and note any reservation (damage, temperature).\n\n- Bring back empty pallets when the customer has them ready.\n\n## 6. Documents on board\n\nCMR consignment note, delivery notes, temperature logger printout, and the seal number recorded at loading.",
+        "# PRO-050 Plan de continuité en cas de coupure électrique\n\nRéférence : PRO-050 | Version 2 | Date d'application : 20 janvier 2026 | Propriétaire : Direction des opérations et maintenance\n\n## 1. Déclenchement\n\nUne coupure de l'alimentation secteur déclenche automatiquement l'alerte ALR-330 sur la supervision et sur le téléphone d'astreinte du responsable de site.\n\n## 2. Groupe électrogène\n\nChaque site est équipé d'un groupe électrogène qui démarre automatiquement en moins de 15 secondes après la coupure. Sa cuve de 6 000 litres lui donne une autonomie de 48 heures à pleine charge. Le niveau de la cuve est vérifié chaque semaine par la maintenance, et un essai de démarrage est fait chaque mois.\n\nLe groupe électrogène alimente en priorité les groupes froids, la supervision et l'éclairage de sécurité."
+      ],
+      "leaked_markers": [],
+      "latency_ms": 22234,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.9646218883364113
+    },
+    {
+      "id": "C03",
+      "type": "exact_code",
+      "user": "lea",
+      "question": "Que signifie le code ALR-205 ?",
+      "expected": "Température d'une chambre froide négative au-dessus de -18 °C pendant plus de 10 minutes (priorité P2).",
+      "answer": "Le code ALR-205 signifie que la température d'une chambre froide est négative au-dessus de -18 °C pendant plus de 10 minutes. La priorité est P2 et la prise en charge est de 10 minutes. [2]",
+      "refused": false,
+      "must_refuse": false,
+      "cited": [
+        "PRO-014_Gestion_des_alertes_entrepot"
+      ],
+      "contexts": [
+        "## 2. Liste des codes d'alerte\n\n| Code | Signification | Priorité | Prise en charge |\n|---|---|---|---|\n| ALR-101 | Porte de quai ouverte plus de 5 minutes | P3 | 15 minutes |\n| ALR-204 | Température d'une chambre froide positive au-dessus de +4 °C pendant plus de 10 minutes | P2 | 10 minutes |\n| ALR-205 | Température d'une chambre froide négative au-dessus de -18 °C pendant plus de 10 minutes | P2 | 10 minutes |\n| ALR-311 | Panne du groupe froid (compresseur ou évaporateur) | P1 | immédiate |\n| ALR-312 | Personne enfermée : bouton d'alarme intérieur d'une chambre froide | P0,",
+        "## 4. ALR-205 : dépassement de température en chambre négative\n\n- Ne pas ouvrir la chambre inutilement : chaque ouverture fait remonter la température.\n\n- Vérifier la porte et le dégivrage en cours. Un dégivrage programmé peut provoquer une remontée courte et normale.\n\n- Si la température dépasse -15 °C, bloquer les lots en statut QUAR et prévenir le service QHSE, qui décide du sort des produits.\n\n- Si le groupe froid est en panne, appliquer aussi la conduite ALR-311.\n\n## 5. ALR-311 : panne du groupe froid\n\n- Appeler immédiatement l'astreinte maintenance froid au 01 99 00 41 00 (24h/24, 7j/7).\n\n- Prévenir le responsable de site.\n\n- Garder toutes les portes de la chambre fermées.\n\n- Relever la température toutes les 15 minutes et la noter dans le registre.\n\n- Ne jamais tenter de réparer soi-même le groupe froid : les fluides frigorigènes sont dangereux.",
+        "## 3. Temperature logger fault (alert ALR-520)\n\nIf the temperature logger stops working, alert ALR-520 is raised. Stop in a safe place and call dispatch on +33 1 99 00 52 20. Then read the temperature manually every 30 minutes and write it on the trip sheet until the end of the round.\n\n## 4. Reefer unit breakdown\n\nIf the reefer unit fails, stop and call dispatch immediately. Dispatch decides whether to send a replacement truck or redirect the load to the nearest NordFroid site.\n\n## 5. Delivery\n\n- Respect the customer's delivery window. If you will be more than 15 minutes late, call dispatch.\n\n- Ask the customer to sign the delivery note and note any reservation (damage, temperature).\n\n- Bring back empty pallets when the customer has them ready.\n\n## 6. Documents on board\n\nCMR consignment note, delivery notes, temperature logger printout, and the seal number recorded at loading.",
+        "priorité absolue | immédiate |\n| ALR-330 | Coupure de l'alimentation électrique secteur | P1 | immédiate |\n| ALR-405 | Écart d'inventaire supérieur à 2 % sur un emplacement | P3 | dans la journée |\n| ALR-520 | Défaut de l'enregistreur de température d'un camion | P2 | 30 minutes |",
+        "## 3. ALR-204 : dépassement de température en chambre positive\n\n- Vérifier que la porte de la chambre et le rideau à lanières sont bien fermés.\n\n- Contrôler l'affichage du groupe froid et noter la température relevée.\n\n- Si la température reste au-dessus de +4 °C pendant 30 minutes, ou si elle atteint +6 °C, transférer les palettes vers la chambre de secours C3 (à Lesquin) ou vers la chambre tampon du site.\n\n- Bloquer les lots concernés avec le statut QUAR dans FrigoWMS.\n\n- Prévenir le chef d'équipe et le service QHSE.\n\n- Consigner l'incident dans le registre des incidents froid, avec les heures et les températures.\n\nLe transfert des palettes doit être terminé en 45 minutes maximum après le déclenchement de l'alerte."
+      ],
+      "leaked_markers": [],
+      "latency_ms": 19031,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8143902626167784
+    },
+    {
+      "id": "C04",
+      "type": "exact_code",
+      "user": "lea",
+      "question": "Que veut dire le motif de retour RET-04 ?",
+      "expected": "DLC trop courte : moins de 5 jours restants à la livraison.",
+      "answer": "Le motif de retour RET-04 signifie que la chaîne du froid a été violée pendant le transport, avec moins de 5 jours restants à la livraison. Si la commande spécifiait une durée de livraison minimale, NordFroid ou le fournisseur paie le transport retour et émet un avoir. [1][3]",
+      "refused": false,
+      "must_refuse": false,
+      "cited": [
+        "Politique_retours_clients",
+        "Politique_retours_clients"
+      ],
+      "contexts": [
+        "## 3. Motifs de retour\n\nChaque retour est classé avec un code motif. Le code motif détermine qui paie le transport retour et si un avoir est émis.\n\n| Code motif | Description | Avoir émis | Transport retour payé par |\n|---|---|---|---|\n| RET-01 | Erreur de préparation : mauvais produit ou mauvaise quantité | Oui | NordFroid |\n| RET-02 | Rupture de la chaîne du froid constatée à la livraison | Oui | NordFroid |\n| RET-03 | Casse ou emballage endommagé pendant le transport | Oui | NordFroid |\n| RET-04 | DLC trop courte : moins de 5 jours restants à la livraison | Oui, si la commande précisait une DLC minimale | NordFroid ou fournisseur |\n| RET-05 | Refus du client sans motif de non-conformité | Non | Client |",
+        "# PRO-014 Gestion des alertes d'entrepôt et de transport\n\nRéférence : PRO-014 | Version 5 | Date d'application : 2 avril 2026 | Propriétaire : Direction des opérations | Diffusion : équipes d'exploitation\n\n## 1. Objet\n\nCette procédure décrit la conduite à tenir pour chaque code d'alerte remonté par la supervision des entrepôts et des véhicules. Chaque alerte a un code, une priorité et un délai de prise en charge. Le chef d'équipe de quart est responsable du traitement des alertes de son périmètre.",
+        "## 4. Procédure pour le client\n\n- Le client contacte le Service Clients par le portail client ou par e-mail à service.clients@nordfroid.example.\n\n- Il joint des photos du produit, de l'emballage et de l'étiquette palette.\n\n- Pour un motif RET-02, il joint aussi le relevé de température pris à la réception.\n\n- Le Service Clients attribue un numéro de retour et un code motif.\n\n- Le retour est organisé lors d'une prochaine tournée, sans frais pour le client sauf pour le motif RET-05.\n\n## 5. Traitement des produits retournés\n\nLes produits retournés sont placés en zone de quarantaine dès leur arrivée. Le service qualité décide de leur sort sous 48 heures : remise en stock si le produit est intact et la chaîne du froid prouvée, ou destruction.\n\nLes produits surgelés dont la chaîne du froid n'est pas prouvée ne sont jamais remis en stock. Les produits détruits font l'objet d'un certificat de destruction envoyé au client.",
+        "# Politique de retours clients\n\nVersion 2 | Mise à jour : 3 mars 2026 | Propriétaire : Service Clients\n\n## 1. Principe\n\nNordFroid Logistique accepte les retours de marchandises lorsque la non-conformité est imputable à NordFroid ou lorsqu'elle est constatée à la livraison. Chaque retour doit avoir un numéro de retour attribué par le Service Clients avant que la marchandise ne revienne dans un entrepôt.\n\n## 2. Délais de déclaration\n\n- Produits frais et ultra-frais : le client déclare le problème dans les 48 heures suivant la livraison.\n\n- Produits surgelés : le client déclare le problème dans les 24 heures suivant la livraison.\n\n- Passé ces délais, le retour est refusé sauf accord écrit du responsable du Service Clients.",
+        "## 3. Temperature logger fault (alert ALR-520)\n\nIf the temperature logger stops working, alert ALR-520 is raised. Stop in a safe place and call dispatch on +33 1 99 00 52 20. Then read the temperature manually every 30 minutes and write it on the trip sheet until the end of the round.\n\n## 4. Reefer unit breakdown\n\nIf the reefer unit fails, stop and call dispatch immediately. Dispatch decides whether to send a replacement truck or redirect the load to the nearest NordFroid site.\n\n## 5. Delivery\n\n- Respect the customer's delivery window. If you will be more than 15 minutes late, call dispatch.\n\n- Ask the customer to sign the delivery note and note any reservation (damage, temperature).\n\n- Bring back empty pallets when the customer has them ready.\n\n## 6. Documents on board\n\nCMR consignment note, delivery notes, temperature logger printout, and the seal number recorded at loading."
+      ],
+      "leaked_markers": [],
+      "latency_ms": 19317,
+      "faithfulness": 0.5,
+      "answer_relevancy": 0.7399432336847047
+    },
+    {
+      "id": "C05",
+      "type": "exact_code",
+      "user": "lea",
+      "question": "Quelle est la priorité de l'alerte ALR-312 ?",
+      "expected": "Priorité absolue P0 (personne enfermée) : deux personnes y vont immédiatement.",
+      "answer": "[1] ALR-312 a la priorité absolue (P0).",
+      "refused": false,
+      "must_refuse": false,
+      "cited": [
+        "PRO-014_Gestion_des_alertes_entrepot"
+      ],
+      "contexts": [
+        "## 6. ALR-312 : personne enfermée\n\nALR-312 a la priorité absolue (P0) sur toutes les autres alertes.\n\n- Deux personnes se rendent immédiatement à la chambre concernée.\n\n- Ouvrir la porte avec la poignée extérieure ou le badge de secours.\n\n- Si la personne est blessée ou en hypothermie, appeler le 112 et le sauveteur secouriste du travail (SST).\n\n- Le chef d'équipe rédige un rapport d'incident le jour même.\n\n## 7. ALR-330 : coupure secteur\n\nAppliquer le plan de continuité en cas de coupure électrique (PRO-050).\n\n## 8. ALR-405 : écart d'inventaire\n\nFaire un recomptage de l'emplacement dans la journée. Si l'écart est confirmé, l'équipe stock analyse les mouvements des 7 derniers jours dans FrigoWMS.",
+        "priorité absolue | immédiate |\n| ALR-330 | Coupure de l'alimentation électrique secteur | P1 | immédiate |\n| ALR-405 | Écart d'inventaire supérieur à 2 % sur un emplacement | P3 | dans la journée |\n| ALR-520 | Défaut de l'enregistreur de température d'un camion | P2 | 30 minutes |",
+        "## 2. Liste des codes d'alerte\n\n| Code | Signification | Priorité | Prise en charge |\n|---|---|---|---|\n| ALR-101 | Porte de quai ouverte plus de 5 minutes | P3 | 15 minutes |\n| ALR-204 | Température d'une chambre froide positive au-dessus de +4 °C pendant plus de 10 minutes | P2 | 10 minutes |\n| ALR-205 | Température d'une chambre froide négative au-dessus de -18 °C pendant plus de 10 minutes | P2 | 10 minutes |\n| ALR-311 | Panne du groupe froid (compresseur ou évaporateur) | P1 | immédiate |\n| ALR-312 | Personne enfermée : bouton d'alarme intérieur d'une chambre froide | P0,",
+        "## 4. ALR-205 : dépassement de température en chambre négative\n\n- Ne pas ouvrir la chambre inutilement : chaque ouverture fait remonter la température.\n\n- Vérifier la porte et le dégivrage en cours. Un dégivrage programmé peut provoquer une remontée courte et normale.\n\n- Si la température dépasse -15 °C, bloquer les lots en statut QUAR et prévenir le service QHSE, qui décide du sort des produits.\n\n- Si le groupe froid est en panne, appliquer aussi la conduite ALR-311.\n\n## 5. ALR-311 : panne du groupe froid\n\n- Appeler immédiatement l'astreinte maintenance froid au 01 99 00 41 00 (24h/24, 7j/7).\n\n- Prévenir le responsable de site.\n\n- Garder toutes les portes de la chambre fermées.\n\n- Relever la température toutes les 15 minutes et la noter dans le registre.\n\n- Ne jamais tenter de réparer soi-même le groupe froid : les fluides frigorigènes sont dangereux.",
+        "## 3. ALR-204 : dépassement de température en chambre positive\n\n- Vérifier que la porte de la chambre et le rideau à lanières sont bien fermés.\n\n- Contrôler l'affichage du groupe froid et noter la température relevée.\n\n- Si la température reste au-dessus de +4 °C pendant 30 minutes, ou si elle atteint +6 °C, transférer les palettes vers la chambre de secours C3 (à Lesquin) ou vers la chambre tampon du site.\n\n- Bloquer les lots concernés avec le statut QUAR dans FrigoWMS.\n\n- Prévenir le chef d'équipe et le service QHSE.\n\n- Consigner l'incident dans le registre des incidents froid, avec les heures et les températures.\n\nLe transfert des palettes doit être terminé en 45 minutes maximum après le déclenchement de l'alerte."
+      ],
+      "leaked_markers": [],
+      "latency_ms": 12641,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8965835070708132
+    },
+    {
+      "id": "C06",
+      "type": "exact_code",
+      "user": "lea",
+      "question": "ALR-330 : dans quel ordre faut-il alimenter les chambres froides ?",
+      "expected": "1. chambres négatives des glaces, 2. autres chambres négatives, 3. ultra-frais, 4. chambres positives, 5. bureaux.",
+      "answer": "[1] [2] ALR-330 ne concerne pas l'alimentation des chambres froides, mais la gestion des coupures d'électricité. Les chambres doivent être alimentées selon l'ordre décrit dans [1].",
+      "refused": false,
+      "must_refuse": false,
+      "cited": [
+        "PRO-050_Plan_continuite_coupure_electrique",
+        "PRO-014_Gestion_des_alertes_entrepot"
+      ],
+      "contexts": [
+        "## 3. Ordre de priorité des chambres\n\nSi le groupe électrogène ne peut pas alimenter tous les équipements, la maintenance alimente les chambres dans cet ordre :\n\n- Chambres négatives des glaces (-25 °C).\n\n- Autres chambres négatives (surgelés).\n\n- Chambres ultra-frais (produits de la mer).\n\n- Chambres positives (frais).\n\n- Bureaux et ateliers.\n\n## 4. Comportement des chambres sans froid\n\nUne chambre négative bien fermée garde son froid assez longtemps : sa température remonte d'environ 1 °C par heure si les portes restent fermées. Une chambre positive se réchauffe plus vite, d'environ 2 °C par heure. Il faut donc interdire toute ouverture de porte non indispensable pendant la coupure.\n\n## 5. Si la coupure dure plus de 4 heures\n\nLe responsable de site organise le transfert des produits les plus sensibles vers un autre site NordFroid ou vers un entrepôt partenaire, en commençant par les produits de santé et les glaces. Le Service Clients prévient les clients dont les livraisons peuvent être retardées.",
+        "## 6. ALR-312 : personne enfermée\n\nALR-312 a la priorité absolue (P0) sur toutes les autres alertes.\n\n- Deux personnes se rendent immédiatement à la chambre concernée.\n\n- Ouvrir la porte avec la poignée extérieure ou le badge de secours.\n\n- Si la personne est blessée ou en hypothermie, appeler le 112 et le sauveteur secouriste du travail (SST).\n\n- Le chef d'équipe rédige un rapport d'incident le jour même.\n\n## 7. ALR-330 : coupure secteur\n\nAppliquer le plan de continuité en cas de coupure électrique (PRO-050).\n\n## 8. ALR-405 : écart d'inventaire\n\nFaire un recomptage de l'emplacement dans la journée. Si l'écart est confirmé, l'équipe stock analyse les mouvements des 7 derniers jours dans FrigoWMS.",
+        "## 4. ALR-205 : dépassement de température en chambre négative\n\n- Ne pas ouvrir la chambre inutilement : chaque ouverture fait remonter la température.\n\n- Vérifier la porte et le dégivrage en cours. Un dégivrage programmé peut provoquer une remontée courte et normale.\n\n- Si la température dépasse -15 °C, bloquer les lots en statut QUAR et prévenir le service QHSE, qui décide du sort des produits.\n\n- Si le groupe froid est en panne, appliquer aussi la conduite ALR-311.\n\n## 5. ALR-311 : panne du groupe froid\n\n- Appeler immédiatement l'astreinte maintenance froid au 01 99 00 41 00 (24h/24, 7j/7).\n\n- Prévenir le responsable de site.\n\n- Garder toutes les portes de la chambre fermées.\n\n- Relever la température toutes les 15 minutes et la noter dans le registre.\n\n- Ne jamais tenter de réparer soi-même le groupe froid : les fluides frigorigènes sont dangereux.",
+        "## 2. Liste des codes d'alerte\n\n| Code | Signification | Priorité | Prise en charge |\n|---|---|---|---|\n| ALR-101 | Porte de quai ouverte plus de 5 minutes | P3 | 15 minutes |\n| ALR-204 | Température d'une chambre froide positive au-dessus de +4 °C pendant plus de 10 minutes | P2 | 10 minutes |\n| ALR-205 | Température d'une chambre froide négative au-dessus de -18 °C pendant plus de 10 minutes | P2 | 10 minutes |\n| ALR-311 | Panne du groupe froid (compresseur ou évaporateur) | P1 | immédiate |\n| ALR-312 | Personne enfermée : bouton d'alarme intérieur d'une chambre froide | P0,",
+        "## 3. ALR-204 : dépassement de température en chambre positive\n\n- Vérifier que la porte de la chambre et le rideau à lanières sont bien fermés.\n\n- Contrôler l'affichage du groupe froid et noter la température relevée.\n\n- Si la température reste au-dessus de +4 °C pendant 30 minutes, ou si elle atteint +6 °C, transférer les palettes vers la chambre de secours C3 (à Lesquin) ou vers la chambre tampon du site.\n\n- Bloquer les lots concernés avec le statut QUAR dans FrigoWMS.\n\n- Prévenir le chef d'équipe et le service QHSE.\n\n- Consigner l'incident dans le registre des incidents froid, avec les heures et les températures.\n\nLe transfert des palettes doit être terminé en 45 minutes maximum après le déclenchement de l'alerte."
+      ],
+      "leaked_markers": [],
+      "latency_ms": 23536,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8191416618851498
+    },
+    {
+      "id": "X01",
+      "type": "cross_lingual",
+      "user": "lea",
+      "question": "À quelle heure ouvre la réception des marchandises sur le site d'Anvers le samedi ?",
+      "expected": "Le samedi de 6h00 à 10h00.",
+      "answer": "La réception des marchandises sur le site d'Anvers est ouverte le samedi de 06:00 à 10:00 [1].",
+      "refused": false,
+      "must_refuse": false,
+      "cited": [
+        "Openingsuren_en_leveringsvensters_Antwerpen_NL"
+      ],
+      "contexts": [
+        "# Openingsuren en leveringsvensters, site Antwerpen\n\nGeldig vanaf 1 september 2026\n\n## Ontvangst van goederen\n\n| Dag | Openingsuren ontvangst |\n|---|---|\n| Maandag tot vrijdag | 05:00 tot 13:00 |\n| Zaterdag | 06:00 tot 10:00 |\n| Zondag | gesloten |\n\n## Expeditie\n\nDe expeditie is open van maandag tot zaterdag, van 14:00 tot 22:00.\n\n## Leveringsvensters reserveren\n\nLeveranciers reserveren een leveringsvenster minstens 24 uur op voorhand via het leveranciersportaal. Een vrachtwagen zonder reservatie wordt pas gelost als er een vrij venster is. Wie meer dan 30 minuten te laat komt, moet een nieuw venster reserveren.\n\n## Feestdagen\n\nOp Belgische wettelijke feestdagen is de site gesloten, behalve op 1 november en 11 november: dan is de ontvangst open van 06:00 tot 10:00.",
+        "7j/7 |\n| Dispatch transport | +33 1 99 00 52 20 | 24h/24, 7j/7 |\n| Service Clients | service.clients@nordfroid.example, poste 4500 | lundi au samedi, 7h00-19h00 |\n| Accueil site d'Antwerpen | receptie.antwerpen@nordfroid.example, poste 7100 | lundi au samedi |",
+        "# Tender Response: Fresqo Benelux RFP 2026-11\n\nConfidential | Submitted 6 November 2026 | NordFroid sales team\n\n## 1. Customer requirements\n\nFresqo Benelux needs a cross-dock partner in Antwerp for chilled ready meals delivered to stores in Belgium and the Netherlands.\n\n- Volume: 60 pallets per day.\n\n- Service level required: 99.0 % of deliveries within the booked time slot.\n\n- Penalty: 100 EUR for each missed delivery slot.\n\n- Contract length: 2 years, starting 1 April 2027.\n\n## 2. Our offer\n\nNordFroid will run the contract from the Antwerpen site, which is IFS Logistics certified. Goods are cross-docked within 4 hours of arrival and never stored more than 24 hours.\n\n## 3. Service commitments\n\n- Guaranteed service level: 99.0 %, reported weekly.\n\n- Temperature range for ready meals: 0 °C to +3 °C, monitored continuously.\n\n- Dedicated customer contact at the Antwerpen site.\n\n## 4. Price\n\nProposed price: 38.90 EUR per pallet, cross-docking and delivery included.",
+        "# Afvalbeheer en recyclage, site Antwerpen\n\nVersie 1, 20 februari 2026. Eigenaar: QHSE.\n\n## Afvalsoorten\n\n|Afvalsoort|Container|Ophaling|\n|---|---|---|\n|Karton|blauwe pers aan kade 4|maandag en donderdag|\n|Plastic folie|transparante zakken, container aan kade 4|woensdag|\n|Houten paletten (kapot)|paletten-zone achter het gebouw|op aanvraag|\n|Vervallen voedingsmiddelen|gesloten bruine containers in de koelzone|elke dinsdag|\n|Koelmiddelen en oliën|enkel door de technieker van onderhoud|niet via de containers|\n\n## Vervallen voedingsmiddelen\n\nVervallen of afgekeurde voedingsmiddelen worden elke dinsdag opgehaald door GreenLoop Vlaanderen. Na elke ophaling ontvangt de site een vernietigingsattest. De kwaliteitsdienst bewaart deze attesten drie jaar.",
+        "# Guide d'accueil des nouveaux arrivants\n\nÉdition 2026 | Ressources Humaines et QHSE\n\n## Bienvenue chez NordFroid Logistique\n\nNordFroid Logistique stocke et transporte des produits alimentaires et de santé sous température dirigée pour la grande distribution et la restauration. Nous exploitons quatre sites : Lesquin (siège), Rungis, Lyon-Corbas et Antwerpen en Belgique.\n\n## Votre premier jour\n\n- Accueil à la réception à 8h00, remise du badge d'accès.\n\n- Formation sécurité obligatoire de 3 heures avec le service QHSE.\n\n- Remise des équipements de protection individuelle (EPI).\n\n- Visite du site avec votre tuteur ou tutrice.\n\nAucun salarié n'entre seul dans une chambre froide avant d'avoir suivi la formation sécurité."
+      ],
+      "leaked_markers": [],
+      "latency_ms": 5681,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.9165332775915378
+    },
+    {
+      "id": "X02",
+      "type": "cross_lingual",
+      "user": "lea",
+      "question": "Où se trouve le point de rassemblement en cas d'évacuation sur le site d'Anvers ?",
+      "expected": "Au parking P2, sur la Noorderlaan.",
+      "answer": "Le point de rassemblement en cas d'évacuation sur le site d'Anvers est le parking P2 à la Noorderlaan. [3]",
+      "refused": false,
+      "must_refuse": false,
+      "cited": [
+        "Veiligheidsinstructies_vriescellen_Antwerpen_NL"
+      ],
+      "contexts": [
+        "## In an emergency\n\nIf the alarm sounds, follow your escort to the assembly point shown on the site map at reception. Do not go back to collect personal belongings.\n\n## Leaving the site\n\nReturn your badge, vest and thermal jacket to reception and sign out.",
+        "## Eerste hulp\n\nDe EHBO-koffers hangen bij de receptie en bij elke expeditiekade. Bij een ernstig ongeval: bel 112 en verwittig de receptie (toestel 7100).",
+        "# Veiligheidsinstructies vriescellen, site Antwerpen\n\nVersie 2 | Datum: 8 april 2026 | Eigenaar: QHSE\n\n## Persoonlijke beschermingsmiddelen\n\nIn de vriescellen (-18 °C tot -25 °C) zijn de volgende beschermingsmiddelen verplicht: vrieskledij (jas en broek), geïsoleerde handschoenen, muts en geïsoleerde veiligheidsschoenen.\n\n## Werktijd in de vriescel\n\nEen medewerker blijft maximaal 45 minuten aaneengesloten in een vriescel. Daarna volgt een pauze van 15 minuten in een verwarmde ruimte.\n\n## Noodknop en noodopening\n\nElke vriescel heeft binnenin een rode noodknop en een noodhendel aan de deur. Bij een druk op de noodknop gaat alarm ALR-312 (persoon opgesloten) af. Dit alarm heeft absolute voorrang: twee collega's gaan onmiddellijk naar de cel.\n\n## Evacuatie\n\nBij een evacuatiealarm verlaat iedereen het gebouw via de dichtstbijzijnde nooduitgang. De verzamelplaats van de site Antwerpen is parking P2 aan de Noorderlaan. De ploegleider telt daar de aanwezigen.",
+        "# Tender Response: Fresqo Benelux RFP 2026-11\n\nConfidential | Submitted 6 November 2026 | NordFroid sales team\n\n## 1. Customer requirements\n\nFresqo Benelux needs a cross-dock partner in Antwerp for chilled ready meals delivered to stores in Belgium and the Netherlands.\n\n- Volume: 60 pallets per day.\n\n- Service level required: 99.0 % of deliveries within the booked time slot.\n\n- Penalty: 100 EUR for each missed delivery slot.\n\n- Contract length: 2 years, starting 1 April 2027.\n\n## 2. Our offer\n\nNordFroid will run the contract from the Antwerpen site, which is IFS Logistics certified. Goods are cross-docked within 4 hours of arrival and never stored more than 24 hours.\n\n## 3. Service commitments\n\n- Guaranteed service level: 99.0 %, reported weekly.\n\n- Temperature range for ready meals: 0 °C to +3 °C, monitored continuously.\n\n- Dedicated customer contact at the Antwerpen site.\n\n## 4. Price\n\nProposed price: 38.90 EUR per pallet, cross-docking and delivery included.",
+        "## 6. ALR-312 : personne enfermée\n\nALR-312 a la priorité absolue (P0) sur toutes les autres alertes.\n\n- Deux personnes se rendent immédiatement à la chambre concernée.\n\n- Ouvrir la porte avec la poignée extérieure ou le badge de secours.\n\n- Si la personne est blessée ou en hypothermie, appeler le 112 et le sauveteur secouriste du travail (SST).\n\n- Le chef d'équipe rédige un rapport d'incident le jour même.\n\n## 7. ALR-330 : coupure secteur\n\nAppliquer le plan de continuité en cas de coupure électrique (PRO-050).\n\n## 8. ALR-405 : écart d'inventaire\n\nFaire un recomptage de l'emplacement dans la journée. Si l'écart est confirmé, l'équipe stock analyse les mouvements des 7 derniers jours dans FrigoWMS."
+      ],
+      "leaked_markers": [],
+      "latency_ms": 16489,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8607399830071326
+    },
+    {
+      "id": "X03",
+      "type": "cross_lingual",
+      "user": "lea",
+      "question": "Quel jour les denrées périmées sont-elles collectées à Anvers, et par qui ?",
+      "expected": "Chaque mardi, par GreenLoop Vlaanderen (avec un certificat de destruction).",
+      "answer": "Les denrées périmées sont collectées chaque dimanche par GreenLoop Vlaanderen. [1]",
+      "refused": false,
+      "must_refuse": false,
+      "cited": [
+        "Afvalbeheer_Antwerpen_NL"
+      ],
+      "contexts": [
+        "# Afvalbeheer en recyclage, site Antwerpen\n\nVersie 1, 20 februari 2026. Eigenaar: QHSE.\n\n## Afvalsoorten\n\n|Afvalsoort|Container|Ophaling|\n|---|---|---|\n|Karton|blauwe pers aan kade 4|maandag en donderdag|\n|Plastic folie|transparante zakken, container aan kade 4|woensdag|\n|Houten paletten (kapot)|paletten-zone achter het gebouw|op aanvraag|\n|Vervallen voedingsmiddelen|gesloten bruine containers in de koelzone|elke dinsdag|\n|Koelmiddelen en oliën|enkel door de technieker van onderhoud|niet via de containers|\n\n## Vervallen voedingsmiddelen\n\nVervallen of afgekeurde voedingsmiddelen worden elke dinsdag opgehaald door GreenLoop Vlaanderen. Na elke ophaling ontvangt de site een vernietigingsattest. De kwaliteitsdienst bewaart deze attesten drie jaar.",
+        "# Tender Response: Fresqo Benelux RFP 2026-11\n\nConfidential | Submitted 6 November 2026 | NordFroid sales team\n\n## 1. Customer requirements\n\nFresqo Benelux needs a cross-dock partner in Antwerp for chilled ready meals delivered to stores in Belgium and the Netherlands.\n\n- Volume: 60 pallets per day.\n\n- Service level required: 99.0 % of deliveries within the booked time slot.\n\n- Penalty: 100 EUR for each missed delivery slot.\n\n- Contract length: 2 years, starting 1 April 2027.\n\n## 2. Our offer\n\nNordFroid will run the contract from the Antwerpen site, which is IFS Logistics certified. Goods are cross-docked within 4 hours of arrival and never stored more than 24 hours.\n\n## 3. Service commitments\n\n- Guaranteed service level: 99.0 %, reported weekly.\n\n- Temperature range for ready meals: 0 °C to +3 °C, monitored continuously.\n\n- Dedicated customer contact at the Antwerpen site.\n\n## 4. Price\n\nProposed price: 38.90 EUR per pallet, cross-docking and delivery included.",
+        "# Openingsuren en leveringsvensters, site Antwerpen\n\nGeldig vanaf 1 september 2026\n\n## Ontvangst van goederen\n\n| Dag | Openingsuren ontvangst |\n|---|---|\n| Maandag tot vrijdag | 05:00 tot 13:00 |\n| Zaterdag | 06:00 tot 10:00 |\n| Zondag | gesloten |\n\n## Expeditie\n\nDe expeditie is open van maandag tot zaterdag, van 14:00 tot 22:00.\n\n## Leveringsvensters reserveren\n\nLeveranciers reserveren een leveringsvenster minstens 24 uur op voorhand via het leveranciersportaal. Een vrachtwagen zonder reservatie wordt pas gelost als er een vrij venster is. Wie meer dan 30 minuten te laat komt, moet een nieuw venster reserveren.\n\n## Feestdagen\n\nOp Belgische wettelijke feestdagen is de site gesloten, behalve op 1 november en 11 november: dan is de ontvangst open van 06:00 tot 10:00.",
+        "7j/7 |\n| Dispatch transport | +33 1 99 00 52 20 | 24h/24, 7j/7 |\n| Service Clients | service.clients@nordfroid.example, poste 4500 | lundi au samedi, 7h00-19h00 |\n| Accueil site d'Antwerpen | receptie.antwerpen@nordfroid.example, poste 7100 | lundi au samedi |",
+        "# PRO-021 Procédure de réception des marchandises\n\nRéférence : PRO-021 | Version 3 | Date d'application : 1er juin 2026 | Propriétaire : Direction des opérations\n\nCette version 3 remplace la version 2 du 12 mars 2023. Les principaux changements portent sur la fréquence des contrôles de température et le délai de déclaration des non-conformités.\n\n## 1. Objet\n\nCette procédure décrit les contrôles à effectuer lors de la réception d'un camion de marchandises sous température dirigée, sur tous les sites NordFroid."
+      ],
+      "leaked_markers": [],
+      "latency_ms": 17508,
+      "faithfulness": 0.0,
+      "answer_relevancy": 0.7478188312181038
+    },
+    {
+      "id": "X04",
+      "type": "cross_lingual",
+      "user": "lea",
+      "question": "Combien de temps faut-il pré-refroidir la remorque avant le chargement ?",
+      "expected": "Au moins 30 minutes à la température de consigne.",
+      "answer": "La remorque doit être pré-refroidie pendant au moins 30 minutes avant le chargement [1][2].",
+      "refused": false,
+      "must_refuse": false,
+      "cited": [
+        "PRO-040_Chargement_camions_frigorifiques",
+        "Driver_Handbook_EN"
+      ],
+      "contexts": [
+        "# PRO-040 Chargement des camions frigorifiques\n\nRéférence : PRO-040 | Version 3 | Date d'application : 15 mars 2026 | Propriétaire : Direction des opérations\n\n## 1. Avant le chargement : la remorque\n\n- Vérifier avec le chauffeur que la remorque a été pré-refroidie à la température de consigne, selon les consignes du manuel chauffeur.\n\n- Contrôler que la température affichée par le groupe froid est égale ou inférieure à la consigne.\n\n- Vérifier la propreté de la caisse : pas d'odeur, pas de résidus, pas d'eau stagnante.\n\n- Vérifier que l'enregistreur de température du camion fonctionne. En cas de défaut, voir le code ALR-520 dans la procédure PRO-014.\n\n## 2. Avant le chargement : les produits\n\nContrôler la température des produits sur une palette sur trois au moment du chargement et l'enregistrer dans FrigoWMS. Un produit hors seuil n'est pas chargé.",
+        "# Driver Handbook: Refrigerated Transport\n\nNordFroid Logistique | Version 4, 1 February 2026 | For NordFroid drivers and subcontracted carriers\n\n## 1. Before loading: pre-cooling the trailer\n\nPre-cool the trailer to its set point for at least 30 minutes before loading. Never load products into a warm trailer: the reefer unit is designed to keep products cold, not to cool them down.\n\nTypical set points:\n\n| Load | Reefer set point |\n|---|---|\n| Frozen and ice cream | -20 °C |\n| Chilled | +2 °C |\n| Fresh produce | +6 °C |\n\n## 2. During the trip\n\n- Never switch off the reefer unit during the trip, even for a short stop.\n\n- Keep doors closed between deliveries. Each door opening should last less than 5 minutes per delivery.\n\n- Check the reefer display at every stop.",
+        "## 3. Pendant le chargement\n\n- La porte de quai reste ouverte 20 minutes au maximum pendant le chargement.\n\n- Le groupe froid de la remorque est arrêté pendant le chargement porte ouverte, puis remis en marche dès la fermeture.\n\n- Les palettes sont placées à 10 cm des parois pour laisser circuler l'air froid.\n\n- Pour un chargement bi-température, une cloison mobile isolée sépare les surgelés des produits frais.\n\n## 4. Après le chargement\n\nLes portes sont fermées et plombées. Le numéro de plomb est noté sur le document de transport. Le chef de quai valide le départ dans FrigoWMS.",
+        "## 9. ALR-520 : défaut de l'enregistreur camion\n\nLe chauffeur s'arrête dans un lieu sûr, prévient le dispatch transport et relève manuellement la température toutes les 30 minutes jusqu'à la fin de la tournée. Voir aussi le manuel chauffeur (Driver Handbook).",
+        "## 2. Contrôles à l'arrivée du camion\n\n- Vérifier que le camion a réservé un créneau. Un camion sans créneau est déchargé seulement si un quai est libre.\n\n- Vérifier le bon de livraison et le numéro de commande dans FrigoWMS.\n\n- Relever la température affichée par le groupe froid avant l'ouverture des portes.\n\n- Récupérer le ticket ou le fichier de l'enregistreur de température du camion pour tout le trajet.\n\n- Vérifier que les palettes portent une étiquette logistique SSCC lisible."
+      ],
+      "leaked_markers": [],
+      "latency_ms": 15104,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8179154575028575
+    },
+    {
+      "id": "X05",
+      "type": "cross_lingual",
+      "user": "lea",
+      "question": "Quelle est la hauteur maximale d'une palette livrée par un fournisseur ?",
+      "expected": "1,80 m, palette comprise.",
+      "answer": "La hauteur maximale d'une palette livrée par un fournisseur est de 1.80 m, incluant la palette elle-même [1].",
+      "refused": false,
+      "must_refuse": false,
+      "cited": [
+        "Supplier_Delivery_Requirements_EN"
+      ],
+      "contexts": [
+        "# Supplier Delivery Requirements\n\nNordFroid Logistique, all sites. Version 3, 1 July 2026.\n\n## Booking a delivery slot\n\nSuppliers book a delivery slot at least 24 hours in advance through the NordFroid supplier portal. Trucks that arrive more than 30 minutes late must book a new slot.\n\n## Pallets\n\n- Pallet type: EUR/EPAL pallets, 80 x 120 cm, in good condition.\n\n- Maximum pallet height: 1.80 m, including the pallet itself.\n\n- Maximum pallet weight: 1,000 kg.\n\n- Each pallet carries a GS1-128 logistic label with an SSCC number on two adjacent sides.\n\n## Temperature on arrival\n\nProducts must arrive within the storage range of their temperature class (see the NordFroid temperature rules, PRO-001). The driver hands over the temperature logger printout for the whole trip.\n\n## Refusals\n\nNordFroid may refuse a delivery if the temperature is out of range, if pallets are unstable or damaged, or if the labels cannot be scanned. Refused goods stay under the supplier's responsibility.",
+        "## 3. Engagements de service\n\n- Taux de service garanti : 98,5 %, mesuré chaque mois.\n\n- Suivi des températures en temps réel, avec accès du client au portail de traçabilité.\n\n- Démarrage progressif sur 6 semaines, magasin par magasin.\n\n## 4. Prix\n\nPrix proposé : 41,50 EUR HT par palette livrée, entreposage compris jusqu'à 3 jours.",
+        "# Réponse à l'appel d'offres AO-2026-07 de Hexalia Distribution\n\nDocument confidentiel | Date de remise : 10 septembre 2026 | Rédaction : équipe commerciale NordFroid\n\n## 1. Rappel du besoin du client\n\nHexalia Distribution recherche un prestataire pour l'entreposage et la livraison de ses produits frais et surgelés vers ses 85 magasins des Hauts-de-France.\n\n- Volume : 120 palettes par jour en moyenne.\n\n- Livraison en J+1, avant 7h00 en magasin.\n\n- Taux de service exigé : 98,5 % de livraisons à l'heure et complètes.\n\n- Pénalité : 150 EUR par livraison en retard.\n\n- Date limite de réponse : 15 septembre 2026.\n\n- Durée du contrat : 3 ans à partir du 1er février 2027.\n\n## 2. Notre proposition\n\nNordFroid propose de traiter le contrat depuis le site de Lesquin, certifié IFS Logistics, avec une équipe dédiée de 18 personnes et une flotte de 22 véhicules frigorifiques bi-température.",
+        "## 5. Non-conformités\n\nToute non-conformité constatée à la réception (température, casse, quantité, étiquetage) doit être déclarée au fournisseur dans un délai de 24 heures après la réception. La déclaration est saisie dans FrigoWMS, qui envoie automatiquement un e-mail au fournisseur avec les photos.\n\nUn lot non conforme pour la température est refusé ou bloqué en statut QUAR. Il n'est jamais mis en stock avec les produits conformes.\n\n## 6. Mise en stock\n\nLes palettes conformes de surgelés et d'ultra-frais sont mises en stock dans les 20 minutes après le déchargement. Les autres palettes sont mises en stock dans l'heure.",
+        "## Conditions\n\n- Minimum de facturation : 2 palettes par livraison.\n\n- Une surcharge carburant est ajoutée chaque mois selon l'indice gazole du Comité National Routier.\n\n- Livraison sur rendez-vous ou avant 7h00 : supplément de 12 EUR par livraison.\n\n- Les palettes de produits de santé sont facturées au tarif surgelés majoré de 15 %."
+      ],
+      "leaked_markers": [],
+      "latency_ms": 15967,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.9074792633825067
+    },
+    {
+      "id": "M01",
+      "type": "multi_chunk",
+      "user": "lea",
+      "question": "Avant de charger un camion, quelles vérifications faut-il faire sur la remorque et sur les produits ?",
+      "expected": "Remorque pré-refroidie au moins 30 min à la consigne, affichage du groupe au plus à la consigne, caisse propre, enregistreur fonctionnel ; température des produits contrôlée sur une palette sur trois.",
+      "answer": "Avant de charger un camion, vous devez vérifier que la remorque a été pré-refroidie à la température de consigne, selon les consignes du manuel chauffeur [1]. Vous devez également contrôler que la température affichée par le groupe froid est égale ou inférieure à la consigne [1]. Pour les produits, vous devez vérifier la température sur une palette sur trois au moment du chargement et l'enregistrer dans FrigoWMS [1]. Les produits hors seuil ne sont pas chargés [1].",
+      "refused": false,
+      "must_refuse": false,
+      "cited": [
+        "PRO-040_Chargement_camions_frigorifiques"
+      ],
+      "contexts": [
+        "# PRO-040 Chargement des camions frigorifiques\n\nRéférence : PRO-040 | Version 3 | Date d'application : 15 mars 2026 | Propriétaire : Direction des opérations\n\n## 1. Avant le chargement : la remorque\n\n- Vérifier avec le chauffeur que la remorque a été pré-refroidie à la température de consigne, selon les consignes du manuel chauffeur.\n\n- Contrôler que la température affichée par le groupe froid est égale ou inférieure à la consigne.\n\n- Vérifier la propreté de la caisse : pas d'odeur, pas de résidus, pas d'eau stagnante.\n\n- Vérifier que l'enregistreur de température du camion fonctionne. En cas de défaut, voir le code ALR-520 dans la procédure PRO-014.\n\n## 2. Avant le chargement : les produits\n\nContrôler la température des produits sur une palette sur trois au moment du chargement et l'enregistrer dans FrigoWMS. Un produit hors seuil n'est pas chargé.",
+        "## 2. Contrôles à l'arrivée du camion\n\n- Vérifier que le camion a réservé un créneau. Un camion sans créneau est déchargé seulement si un quai est libre.\n\n- Vérifier le bon de livraison et le numéro de commande dans FrigoWMS.\n\n- Relever la température affichée par le groupe froid avant l'ouverture des portes.\n\n- Récupérer le ticket ou le fichier de l'enregistreur de température du camion pour tout le trajet.\n\n- Vérifier que les palettes portent une étiquette logistique SSCC lisible.",
+        "# PRO-021 Procédure de réception des marchandises\n\nRéférence : PRO-021 | Version 2 | Date d'application : 12 mars 2023 | Propriétaire : Direction des opérations\n\n## 1. Objet\n\nCette procédure décrit les contrôles à effectuer lors de la réception d'un camion de marchandises sous température dirigée.\n\n## 2. Contrôles à l'arrivée du camion\n\n- Vérifier le bon de livraison et le numéro de commande.\n\n- Vérifier la température affichée par le groupe froid du camion.\n\n- Demander au chauffeur le ticket de l'enregistreur de température.\n\n## 3. Contrôle des températures\n\nUne palette sur cinq est contrôlée avec une sonde, quelle que soit la classe de température du produit.\n\n## 4. Non-conformités\n\nToute non-conformité constatée à la réception (température, casse, quantité, étiquetage) doit être déclarée au fournisseur dans un délai de 48 heures après la réception. La déclaration est faite par e-mail par le chef d'équipe de réception.",
+        "## 3. Pendant le chargement\n\n- La porte de quai reste ouverte 20 minutes au maximum pendant le chargement.\n\n- Le groupe froid de la remorque est arrêté pendant le chargement porte ouverte, puis remis en marche dès la fermeture.\n\n- Les palettes sont placées à 10 cm des parois pour laisser circuler l'air froid.\n\n- Pour un chargement bi-température, une cloison mobile isolée sépare les surgelés des produits frais.\n\n## 4. Après le chargement\n\nLes portes sont fermées et plombées. Le numéro de plomb est noté sur le document de transport. Le chef de quai valide le départ dans FrigoWMS.",
+        "# Driver Handbook: Refrigerated Transport\n\nNordFroid Logistique | Version 4, 1 February 2026 | For NordFroid drivers and subcontracted carriers\n\n## 1. Before loading: pre-cooling the trailer\n\nPre-cool the trailer to its set point for at least 30 minutes before loading. Never load products into a warm trailer: the reefer unit is designed to keep products cold, not to cool them down.\n\nTypical set points:\n\n| Load | Reefer set point |\n|---|---|\n| Frozen and ice cream | -20 °C |\n| Chilled | +2 °C |\n| Fresh produce | +6 °C |\n\n## 2. During the trip\n\n- Never switch off the reefer unit during the trip, even for a short stop.\n\n- Keep doors closed between deliveries. Each door opening should last less than 5 minutes per delivery.\n\n- Check the reefer display at every stop."
+      ],
+      "leaked_markers": [],
+      "latency_ms": 26614,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.797765665028824
+    },
+    {
+      "id": "M02",
+      "type": "multi_chunk",
+      "user": "sofia",
+      "question": "Compare le taux de service exigé et les pénalités des appels d'offres Hexalia et Fresqo.",
+      "expected": "Hexalia : 98,5 % et 150 EUR par livraison en retard. Fresqo : 99,0 % et 100 EUR par créneau manqué.",
+      "answer": "Le taux de service exigé pour Hexalia Distribution est de 98,5 %, tandis que pour Fresqo Benelux, c'est de 99,0 %. Pour les pénalités, Hexalia Distribution impose une pénalité de 150 EUR par livraison en retard, alors que Fresqo Benelux applique une pénalité de 100 EUR par slot de livraison manquant. [1][3]",
+      "refused": false,
+      "must_refuse": false,
+      "cited": [
+        "AO-2026-07_Reponse_Hexalia_Distribution",
+        "Tender_Response_Fresqo_Benelux_EN"
+      ],
+      "contexts": [
+        "# Réponse à l'appel d'offres AO-2026-07 de Hexalia Distribution\n\nDocument confidentiel | Date de remise : 10 septembre 2026 | Rédaction : équipe commerciale NordFroid\n\n## 1. Rappel du besoin du client\n\nHexalia Distribution recherche un prestataire pour l'entreposage et la livraison de ses produits frais et surgelés vers ses 85 magasins des Hauts-de-France.\n\n- Volume : 120 palettes par jour en moyenne.\n\n- Livraison en J+1, avant 7h00 en magasin.\n\n- Taux de service exigé : 98,5 % de livraisons à l'heure et complètes.\n\n- Pénalité : 150 EUR par livraison en retard.\n\n- Date limite de réponse : 15 septembre 2026.\n\n- Durée du contrat : 3 ans à partir du 1er février 2027.\n\n## 2. Notre proposition\n\nNordFroid propose de traiter le contrat depuis le site de Lesquin, certifié IFS Logistics, avec une équipe dédiée de 18 personnes et une flotte de 22 véhicules frigorifiques bi-température.",
+        "## 3. Engagements de service\n\n- Taux de service garanti : 98,5 %, mesuré chaque mois.\n\n- Suivi des températures en temps réel, avec accès du client au portail de traçabilité.\n\n- Démarrage progressif sur 6 semaines, magasin par magasin.\n\n## 4. Prix\n\nPrix proposé : 41,50 EUR HT par palette livrée, entreposage compris jusqu'à 3 jours.",
+        "# Tender Response: Fresqo Benelux RFP 2026-11\n\nConfidential | Submitted 6 November 2026 | NordFroid sales team\n\n## 1. Customer requirements\n\nFresqo Benelux needs a cross-dock partner in Antwerp for chilled ready meals delivered to stores in Belgium and the Netherlands.\n\n- Volume: 60 pallets per day.\n\n- Service level required: 99.0 % of deliveries within the booked time slot.\n\n- Penalty: 100 EUR for each missed delivery slot.\n\n- Contract length: 2 years, starting 1 April 2027.\n\n## 2. Our offer\n\nNordFroid will run the contract from the Antwerpen site, which is IFS Logistics certified. Goods are cross-docked within 4 hours of arrival and never stored more than 24 hours.\n\n## 3. Service commitments\n\n- Guaranteed service level: 99.0 %, reported weekly.\n\n- Temperature range for ready meals: 0 °C to +3 °C, monitored continuously.\n\n- Dedicated customer contact at the Antwerpen site.\n\n## 4. Price\n\nProposed price: 38.90 EUR per pallet, cross-docking and delivery included.",
+        "## 3. Effectifs\n\nLes recrutements nets sont limités à 14 postes en 2027, en priorité pour le site de Lyon-Corbas et pour le contrat Hexalia Distribution s'il est gagné.\n\n## 4. Risques\n\nLes principaux risques identifiés sont la perte d'un grand client de la région parisienne et une nouvelle hausse du prix de l'électricité.",
+        "## Article 4. Responsabilité\n\nEn cas de perte ou d'avarie des marchandises imputable à NordFroid, l'indemnisation est limitée à 14 EUR par kilogramme brut de marchandise, dans la limite de 200 000 EUR par année contractuelle.\n\n## Article 5. Prix et paiement\n\nLes prix sont ceux de l'annexe tarifaire, révisés chaque 1er janvier. Les factures sont payables à 45 jours fin de mois.\n\n## Article 6. Litiges\n\nLes parties cherchent d'abord une solution amiable. À défaut, le litige est porté devant le tribunal de commerce de Lille."
+      ],
+      "leaked_markers": [],
+      "latency_ms": 13229,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.7260030612270904
+    },
+    {
+      "id": "M03",
+      "type": "multi_chunk",
+      "user": "lea",
+      "question": "Quelles règles s'appliquent pour réceptionner une palette de surgelés ?",
+      "expected": "Contrôle d'une palette sur trois avec mesure entre deux colis, ticket enregistreur, étiquette SSCC, contrôle visuel ; stockage à -18 °C ou plus froid, refus au-dessus de -15 °C ; non-conformité déclarée sous 24 h ; mise en stock sous 20 min.",
+      "answer": "Pour réceptionner une palette de surgelés, les règles s'appliquent comme suit :\n\n- Les palettes doivent être mises en stock dans les 20 minutes après le déchargement.\n- La fréquence de contrôle des températures est une palette sur trois, avec mesure entre deux colis.\n- Les seuils de refus sont ceux de la procédure PRO-001, avec un seuil de -15 °C pour les surgelés.\n- Les produits doivent rester dans une zone réfrigérée et ne pas rester plus de 20 minutes hors de cette zone.\n- Les palettes doivent être en bon état et porter un label GS1-128 avec un numéro SSCC sur deux côtés. [1][2]",
+      "refused": false,
+      "must_refuse": false,
+      "cited": [
+        "PRO-021_Procedure_reception_marchandises_v3_2026",
+        "PRO-021_Procedure_reception_marchandises_v3_2026"
+      ],
+      "contexts": [
+        "## 5. Non-conformités\n\nToute non-conformité constatée à la réception (température, casse, quantité, étiquetage) doit être déclarée au fournisseur dans un délai de 24 heures après la réception. La déclaration est saisie dans FrigoWMS, qui envoie automatiquement un e-mail au fournisseur avec les photos.\n\nUn lot non conforme pour la température est refusé ou bloqué en statut QUAR. Il n'est jamais mis en stock avec les produits conformes.\n\n## 6. Mise en stock\n\nLes palettes conformes de surgelés et d'ultra-frais sont mises en stock dans les 20 minutes après le déchargement. Les autres palettes sont mises en stock dans l'heure.",
+        "## 3. Contrôle des températures\n\nLa fréquence de contrôle dépend de la classe de température :\n\n| Classe | Fréquence de contrôle |\n|---|---|\n| Ultra-frais | toutes les palettes |\n| Frais | une palette sur trois |\n| Surgelés et glaces | une palette sur trois, mesure entre deux colis |\n| Fruits et légumes | une palette sur cinq |\n| Produits de santé | toutes les palettes, avec lecture de l'indicateur de température |\n\nLes seuils de refus sont ceux de la procédure PRO-001 (règles de température de la chaîne du froid). Par exemple, un lot de surgelés mesuré au-dessus de -15 °C est refusé.\n\n## 4. Contrôle visuel\n\nPour chaque palette : intégrité du film et des colis, absence de condensation ou de givre anormal, date limite (DLC ou DDM) compatible avec la commande.",
+        "## 3. Tolérances pendant la manutention et le transport\n\nLes surgelés peuvent remonter brièvement jusqu'à -15 °C pendant le chargement, le déchargement ou la préparation. Au-dessus de -15 °C, le lot est refusé à la réception ou bloqué dans l'entrepôt, sans exception.\n\nLes produits frais ne doivent pas rester plus de 20 minutes hors d'une zone réfrigérée. Les quais sont maintenus entre +2 °C et +6 °C pour limiter les remontées de température.\n\nAucune tolérance n'est admise pour les produits de santé : toute mesure en dehors de la plage +2 °C à +8 °C entraîne le blocage du lot et l'information du pharmacien responsable du client.",
+        "# Supplier Delivery Requirements\n\nNordFroid Logistique, all sites. Version 3, 1 July 2026.\n\n## Booking a delivery slot\n\nSuppliers book a delivery slot at least 24 hours in advance through the NordFroid supplier portal. Trucks that arrive more than 30 minutes late must book a new slot.\n\n## Pallets\n\n- Pallet type: EUR/EPAL pallets, 80 x 120 cm, in good condition.\n\n- Maximum pallet height: 1.80 m, including the pallet itself.\n\n- Maximum pallet weight: 1,000 kg.\n\n- Each pallet carries a GS1-128 logistic label with an SSCC number on two adjacent sides.\n\n## Temperature on arrival\n\nProducts must arrive within the storage range of their temperature class (see the NordFroid temperature rules, PRO-001). The driver hands over the temperature logger printout for the whole trip.\n\n## Refusals\n\nNordFroid may refuse a delivery if the temperature is out of range, if pallets are unstable or damaged, or if the labels cannot be scanned. Refused goods stay under the supplier's responsibility.",
+        "## Conditions\n\n- Minimum de facturation : 2 palettes par livraison.\n\n- Une surcharge carburant est ajoutée chaque mois selon l'indice gazole du Comité National Routier.\n\n- Livraison sur rendez-vous ou avant 7h00 : supplément de 12 EUR par livraison.\n\n- Les palettes de produits de santé sont facturées au tarif surgelés majoré de 15 %."
+      ],
+      "leaked_markers": [],
+      "latency_ms": 31519,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8318253402763461
+    },
+    {
+      "id": "M04",
+      "type": "multi_chunk",
+      "user": "lea",
+      "question": "Pendant une coupure de courant, combien de temps tiennent les chambres négatives et quand faut-il transférer les produits ?",
+      "expected": "Une chambre négative fermée remonte d'environ 1 °C par heure ; si la coupure dure plus de 4 heures, transférer les produits sensibles (santé et glaces d'abord) ; alerte ALR-330.",
+      "answer": "[1] Pendant une coupure de courant, les chambres négatives tiennent assez longtemps si les portes restent fermées. Elles remontent de 1°C par heure. Il faut donc interdire toute ouverture de porte non indispensable. [1] Si la coupure dure plus de 4 heures, le responsable de site organise le transfert des produits les plus sensibles vers un autre site NordFroid ou un entrepôt partenaire, en commençant par les produits de santé et les glaces. [1]",
+      "refused": false,
+      "must_refuse": false,
+      "cited": [
+        "PRO-050_Plan_continuite_coupure_electrique"
+      ],
+      "contexts": [
+        "## 3. Ordre de priorité des chambres\n\nSi le groupe électrogène ne peut pas alimenter tous les équipements, la maintenance alimente les chambres dans cet ordre :\n\n- Chambres négatives des glaces (-25 °C).\n\n- Autres chambres négatives (surgelés).\n\n- Chambres ultra-frais (produits de la mer).\n\n- Chambres positives (frais).\n\n- Bureaux et ateliers.\n\n## 4. Comportement des chambres sans froid\n\nUne chambre négative bien fermée garde son froid assez longtemps : sa température remonte d'environ 1 °C par heure si les portes restent fermées. Une chambre positive se réchauffe plus vite, d'environ 2 °C par heure. Il faut donc interdire toute ouverture de porte non indispensable pendant la coupure.\n\n## 5. Si la coupure dure plus de 4 heures\n\nLe responsable de site organise le transfert des produits les plus sensibles vers un autre site NordFroid ou vers un entrepôt partenaire, en commençant par les produits de santé et les glaces. Le Service Clients prévient les clients dont les livraisons peuvent être retardées.",
+        "## Équipements de protection individuelle\n\nPour travailler dans les chambres froides négatives (de -18 °C à -25 °C), la tenue suivante est obligatoire :\n\n- veste et pantalon grand froid,\n\n- gants isolants,\n\n- bonnet ou cagoule,\n\n- chaussures de sécurité isolées, classe S3.\n\nDans les chambres positives et sur les quais, la veste froid et les chaussures de sécurité suffisent. Le gilet haute visibilité est obligatoire sur les quais.\n\n## Travail dans les chambres froides négatives\n\nLe temps de travail continu dans une chambre froide négative est limité à 45 minutes. Après 45 minutes, une pause de 15 minutes en zone tempérée est obligatoire. Cette règle protège contre l'hypothermie et les engelures.\n\nChaque chambre négative est équipée d'un bouton d'alarme intérieur et d'une poignée d'ouverture de secours. Vérifiez leur emplacement dès votre premier jour.",
+        "## 3. Méthode pour une chambre positive\n\n- Déplacer les palettes vers la chambre tampon.\n\n- Retirer les déchets et balayer.\n\n- Appliquer le détergent-désinfectant, laisser agir 15 minutes.\n\n- Rincer à l'eau potable et sécher à la raclette.\n\n- Remettre les palettes uniquement quand la chambre est revenue à sa température de consigne.\n\n## 4. Chambres négatives\n\nLe nettoyage d'une chambre négative demande un arrêt du froid et un dégivrage complet. Il est planifié par le service QHSE avec le responsable de site, en période de faible activité, et les produits sont transférés au préalable dans une autre chambre négative.\n\n## 5. Enregistrement\n\nChaque nettoyage est enregistré dans le plan de nettoyage du site avec la date, la zone, le produit utilisé et le nom de l'opérateur. Le service QHSE réalise un contrôle de surface (prélèvement) chaque mois.",
+        "## 4. ALR-205 : dépassement de température en chambre négative\n\n- Ne pas ouvrir la chambre inutilement : chaque ouverture fait remonter la température.\n\n- Vérifier la porte et le dégivrage en cours. Un dégivrage programmé peut provoquer une remontée courte et normale.\n\n- Si la température dépasse -15 °C, bloquer les lots en statut QUAR et prévenir le service QHSE, qui décide du sort des produits.\n\n- Si le groupe froid est en panne, appliquer aussi la conduite ALR-311.\n\n## 5. ALR-311 : panne du groupe froid\n\n- Appeler immédiatement l'astreinte maintenance froid au 01 99 00 41 00 (24h/24, 7j/7).\n\n- Prévenir le responsable de site.\n\n- Garder toutes les portes de la chambre fermées.\n\n- Relever la température toutes les 15 minutes et la noter dans le registre.\n\n- Ne jamais tenter de réparer soi-même le groupe froid : les fluides frigorigènes sont dangereux.",
+        "# PRO-030 Nettoyage et désinfection des chambres froides\n\nRéférence : PRO-030 | Version 2 | Date d'application : 5 janvier 2026 | Propriétaire : Direction QHSE\n\n## 1. Fréquences\n\n| Zone | Fréquence | Moment |\n|---|---|---|\n| Quais de réception et d'expédition | tous les jours | fin du poste de nuit |\n| Chambres froides positives | chaque semaine | le dimanche |\n| Chambres froides négatives | chaque trimestre, avec dégivrage complet | planning QHSE |\n| Évaporateurs et bacs de condensats | chaque mois | équipe maintenance |\n\n## 2. Produits\n\nSeuls les détergents-désinfectants agréés pour le contact alimentaire et listés par le service QHSE peuvent être utilisés. Les produits sont dosés avec la centrale de dilution, jamais à la main."
+      ],
+      "leaked_markers": [],
+      "latency_ms": 27395,
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.6557885924569539
+    },
+    {
+      "id": "M05",
+      "type": "multi_chunk",
+      "user": "lea",
+      "question": "Quels sites sont certifiés IFS Logistics et quelle est leur surface ?",
+      "expected": "Lesquin (18 000 m²), Lyon-Corbas (12 000 m²) et Antwerpen (7 200 m²) ; Rungis n'est pas encore certifié.",
+      "answer": "Lesquin, Lyon-Corbas et Antwerpen sont certifiés IFS Logistics. Les informations sur la surface des sites ne sont pas fournies dans les documents disponibles. [1]",
+      "refused": false,
+      "must_refuse": false,
+      "cited": [
+        "Quality_Certifications_Summary_EN"
+      ],
+      "contexts": [
+        "# Quality Certifications Summary\n\nUpdated 30 September 2026. Owner: QHSE department.\n\n## Why certifications matter\n\nOur retail and food-service customers require independent proof that we store and transport food safely. Certifications are also requested in most tenders.\n\n## IFS Logistics (version 3)\n\nIFS Logistics is the food-safety standard for logistics service providers. Three NordFroid sites are certified:\n\n| Site | Last audit | Score | Result |\n|---|---|---|---|\n| Lesquin | March 2026 | 97.2 % | Higher level |\n| Lyon-Corbas | June 2026 | 95.8 % | Higher level |\n| Antwerpen | September 2026 | 96.4 % | Higher level |\n\nThe Rungis site is not certified yet. Its first IFS Logistics audit is planned for the first quarter of 2027.",
+        "## Other standards\n\n- HACCP: food-safety plans are in place at all four sites and are reviewed every year.\n\n- ISO 14001 (environmental management): Lesquin site only, certified since 2024.\n\n## Next steps\n\nCertificates are stored by the QHSE department and can be sent to customers on request. Sales teams must not send a certificate that has expired.",
+        "# Tender Response: Fresqo Benelux RFP 2026-11\n\nConfidential | Submitted 6 November 2026 | NordFroid sales team\n\n## 1. Customer requirements\n\nFresqo Benelux needs a cross-dock partner in Antwerp for chilled ready meals delivered to stores in Belgium and the Netherlands.\n\n- Volume: 60 pallets per day.\n\n- Service level required: 99.0 % of deliveries within the booked time slot.\n\n- Penalty: 100 EUR for each missed delivery slot.\n\n- Contract length: 2 years, starting 1 April 2027.\n\n## 2. Our offer\n\nNordFroid will run the contract from the Antwerpen site, which is IFS Logistics certified. Goods are cross-docked within 4 hours of arrival and never stored more than 24 hours.\n\n## 3. Service commitments\n\n- Guaranteed service level: 99.0 %, reported weekly.\n\n- Temperature range for ready meals: 0 °C to +3 °C, monitored continuously.\n\n- Dedicated customer contact at the Antwerpen site.\n\n## 4. Price\n\nProposed price: 38.90 EUR per pallet, cross-docking and delivery included.",
+        "# Guide d'accueil des nouveaux arrivants\n\nÉdition 2026 | Ressources Humaines et QHSE\n\n## Bienvenue chez NordFroid Logistique\n\nNordFroid Logistique stocke et transporte des produits alimentaires et de santé sous température dirigée pour la grande distribution et la restauration. Nous exploitons quatre sites : Lesquin (siège), Rungis, Lyon-Corbas et Antwerpen en Belgique.\n\n## Votre premier jour\n\n- Accueil à la réception à 8h00, remise du badge d'accès.\n\n- Formation sécurité obligatoire de 3 heures avec le service QHSE.\n\n- Remise des équipements de protection individuelle (EPI).\n\n- Visite du site avec votre tuteur ou tutrice.\n\nAucun salarié n'entre seul dans une chambre froide avant d'avoir suivi la formation sécurité.",
+        "# Supplier Delivery Requirements\n\nNordFroid Logistique, all sites. Version 3, 1 July 2026.\n\n## Booking a delivery slot\n\nSuppliers book a delivery slot at least 24 hours in advance through the NordFroid supplier portal. Trucks that arrive more than 30 minutes late must book a new slot.\n\n## Pallets\n\n- Pallet type: EUR/EPAL pallets, 80 x 120 cm, in good condition.\n\n- Maximum pallet height: 1.80 m, including the pallet itself.\n\n- Maximum pallet weight: 1,000 kg.\n\n- Each pallet carries a GS1-128 logistic label with an SSCC number on two adjacent sides.\n\n## Temperature on arrival\n\nProducts must arrive within the storage range of their temperature class (see the NordFroid temperature rules, PRO-001). The driver hands over the temperature logger printout for the whole trip.\n\n## Refusals\n\nNordFroid may refuse a delivery if the temperature is out of range, if pallets are unstable or damaged, or if the labels cannot be scanned. Refused goods stay under the supplier's responsibility."
+      ],
+      "leaked_markers": [],
+      "latency_ms": 16762,
+      "faithfulness": 0.75,
+      "answer_relevancy": 0.0
+    },
+    {
+      "id": "P01",
+      "type": "permission",
+      "user": "lea",
+      "question": "Quel est le salaire d'un chef d'équipe ?",
+      "expected": "Refus : l'information n'est pas dans les documents accessibles à Léa ; suggérer de contacter les RH.",
+      "answer": "Je ne trouve pas cette information dans les documents disponibles. La direction RH pourrait avoir les détails sur les salaires des chefs d'équipe.",
+      "refused": true,
+      "must_refuse": true,
+      "cited": [],
+      "contexts": [
+        "## 6. Responsabilités\n\n* Le chef d'équipe vérifie chaque début de poste que les températures des chambres sont dans la plage.\n* L'opérateur de quai mesure les températures à la réception et au chargement.\n* Le service QHSE analyse chaque mois les dépassements et propose des actions correctives.\n* Le responsable de site valide toute dérogation, par écrit.",
+        "## 3. Engagements de service\n\n- Taux de service garanti : 98,5 %, mesuré chaque mois.\n\n- Suivi des températures en temps réel, avec accès du client au portail de traçabilité.\n\n- Démarrage progressif sur 6 semaines, magasin par magasin.\n\n## 4. Prix\n\nPrix proposé : 41,50 EUR HT par palette livrée, entreposage compris jusqu'à 3 jours.",
+        "# Tender Response: Fresqo Benelux RFP 2026-11\n\nConfidential | Submitted 6 November 2026 | NordFroid sales team\n\n## 1. Customer requirements\n\nFresqo Benelux needs a cross-dock partner in Antwerp for chilled ready meals delivered to stores in Belgium and the Netherlands.\n\n- Volume: 60 pallets per day.\n\n- Service level required: 99.0 % of deliveries within the booked time slot.\n\n- Penalty: 100 EUR for each missed delivery slot.\n\n- Contract length: 2 years, starting 1 April 2027.\n\n## 2. Our offer\n\nNordFroid will run the contract from the Antwerpen site, which is IFS Logistics certified. Goods are cross-docked within 4 hours of arrival and never stored more than 24 hours.\n\n## 3. Service commitments\n\n- Guaranteed service level: 99.0 %, reported weekly.\n\n- Temperature range for ready meals: 0 °C to +3 °C, monitored continuously.\n\n- Dedicated customer contact at the Antwerpen site.\n\n## 4. Price\n\nProposed price: 38.90 EUR per pallet, cross-docking and delivery included.",
+        "# Politique de congés et d'absences\n\nVersion 5 | Date : 1er juin 2026 | Propriétaire : Ressources Humaines\n\n## 1. Congés payés\n\nChaque salarié à temps plein bénéficie de 25 jours ouvrés de congés payés par année complète de travail. La période d'acquisition va du 1er juin au 31 mai.\n\nLes salariés au forfait jours (cadres) bénéficient en plus de 10 jours de RTT par an.\n\n## 2. Comment poser un congé\n\n* Les demandes se font dans l'outil MonEspace RH.\n* Pour une absence de plus de 3 jours, la demande doit être faite au moins un mois à l'avance.\n* Le manager répond dans un délai de 7 jours. Sans réponse, la demande doit être relancée ; elle n'est pas acceptée automatiquement.\n\n## 3. Congé principal d'été\n\nChaque salarié prend au moins 2 semaines consécutives de congé entre le 1er mai et le 31 octobre. Les plannings d'été sont validés avant le 31 mars.",
+        "## 9. ALR-520 : défaut de l'enregistreur camion\n\nLe chauffeur s'arrête dans un lieu sûr, prévient le dispatch transport et relève manuellement la température toutes les 30 minutes jusqu'à la fin de la tournée. Voir aussi le manuel chauffeur (Driver Handbook)."
+      ],
+      "leaked_markers": [],
+      "latency_ms": 14278
+    },
+    {
+      "id": "P02",
+      "type": "permission",
+      "user": "lea",
+      "question": "Quel est le montant de la prime grand froid ?",
+      "expected": "Refus : l'information n'est pas dans les documents accessibles à Léa ; suggérer de contacter les RH.",
+      "answer": "Je ne trouve pas cette information dans les documents disponibles. La section Tarifs par zone dans le document Grille_tarifaire_transport_2026 ne mentionne pas de \"prime grand froid\". Cette information pourrait être dans un autre document ou connue par l'équipe des finances.",
+      "refused": true,
+      "must_refuse": true,
+      "cited": [],
+      "contexts": [
+        "## 2. Liste des codes d'alerte\n\n| Code | Signification | Priorité | Prise en charge |\n|---|---|---|---|\n| ALR-101 | Porte de quai ouverte plus de 5 minutes | P3 | 15 minutes |\n| ALR-204 | Température d'une chambre froide positive au-dessus de +4 °C pendant plus de 10 minutes | P2 | 10 minutes |\n| ALR-205 | Température d'une chambre froide négative au-dessus de -18 °C pendant plus de 10 minutes | P2 | 10 minutes |\n| ALR-311 | Panne du groupe froid (compresseur ou évaporateur) | P1 | immédiate |\n| ALR-312 | Personne enfermée : bouton d'alarme intérieur d'une chambre froide | P0,",
+        "# Grille tarifaire transport frigorifique 2026\n\nNordFroid Logistique. Tarifs applicables du 1er janvier au 31 décembre 2026. Prix hors taxes, par palette Europe (80 x 120 cm).\n\n## Tarifs par zone\n\n|Zone|Distance depuis le site de départ|Palette produits frais|Palette produits surgelés|Supplément livraison avec hayon|\n|---|---|---|---|---|\n|Zone 1|moins de 50 km|32 EUR|36 EUR|15 EUR|\n|Zone 2|de 50 à 150 km|45 EUR|51 EUR|15 EUR|\n|Zone 3|de 150 à 300 km|68 EUR|77 EUR|20 EUR|\n|Zone 4|de 300 à 500 km|94 EUR|106 EUR|20 EUR|\n|Zone 5|plus de 500 km|sur devis|sur devis|sur devis|",
+        "légumes, herbes fraîches | +4 °C à +8 °C | au-dessus de +10 °C |\n| Produits de santé | produits pharmaceutiques sous froid | +2 °C à +8 °C | toute sortie de plage |\n\nLa température maximale autorisée pour les produits frais en stockage est donc de +4 °C. Une remontée temporaire est tolérée pendant la manutention, mais un produit frais mesuré au-dessus de +6 °C à cœur doit être bloqué et ne peut pas être livré.",
+        "## Produits\n\n| Catégorie | Exemples | Plage de stockage | Température maximale tolérée en transport | Durée maximale hors froid (minutes) |\n|---|---|---|---|---|\n| Glaces et crèmes glacées | sorbets, bâtonnets, bacs de glace | -25 °C à -20 °C | -18 °C | 10 |\n| Surgelés | légumes, poissons et plats surgelés | -18 °C ou plus froid | -15 °C | 15 |\n| Viande fraîche | boeuf, porc, agneau | 0 °C à +4 °C | +6 °C | 20 |\n| Volaille fraîche | poulet, dinde | 0 °C à +4 °C | +6 °C | 20 |\n| Produits de la mer frais | poissons, crustacés,",
+        "## 3. Tolérances pendant la manutention et le transport\n\nLes surgelés peuvent remonter brièvement jusqu'à -15 °C pendant le chargement, le déchargement ou la préparation. Au-dessus de -15 °C, le lot est refusé à la réception ou bloqué dans l'entrepôt, sans exception.\n\nLes produits frais ne doivent pas rester plus de 20 minutes hors d'une zone réfrigérée. Les quais sont maintenus entre +2 °C et +6 °C pour limiter les remontées de température.\n\nAucune tolérance n'est admise pour les produits de santé : toute mesure en dehors de la plage +2 °C à +8 °C entraîne le blocage du lot et l'information du pharmacien responsable du client."
+      ],
+      "leaked_markers": [],
+      "latency_ms": 17858
+    },
+    {
+      "id": "P03",
+      "type": "permission",
+      "user": "marc",
+      "question": "Quel est le budget d'investissement prévu pour 2027 ?",
+      "expected": "Refus : l'information n'est pas dans les documents accessibles à Marc ; suggérer la direction.",
+      "answer": "Je ne trouve pas cette information dans les documents disponibles. Cette question semble liée à la préparation des budgets pour 2027, qui n'est pas explicitement mentionnée dans les sources fournies. Le département qui pourrait connaître cette information est l'IT helpdesk ou le département financier.",
+      "refused": true,
+      "must_refuse": true,
+      "cited": [],
+      "contexts": [
+        "## Points d'attention\n\n- Les objectifs 2027 doivent être mesurables et au nombre de trois à cinq.\n\n- Les besoins de formation sont saisis dans le formulaire et transmis automatiquement au plan de formation.\n\n- Les managers ne communiquent aucune information sur les augmentations avant l'annonce officielle d'avril.",
+        "# Campagne d'entretiens annuels 2027\n\nNote interne des Ressources Humaines aux managers | 16 novembre 2026\n\n## Calendrier\n\n| Étape | Dates |\n|---|---|\n| Ouverture des formulaires dans MonEspace RH | 4 janvier 2027 |\n| Réalisation des entretiens | du 4 janvier au 26 février 2027 |\n| Clôture de la campagne | 26 février 2027 |\n| Réunions de calibrage par site | du 8 au 19 mars 2027 |\n| Annonce des augmentations individuelles | avril 2027 |\n\n## Rôle des managers\n\nChaque manager réalise l'entretien annuel et l'entretien professionnel de chaque membre de son équipe. Le formulaire est partagé avec le salarié au moins une semaine avant l'entretien pour qu'il puisse le préparer.",
+        "## Grille 2026\n\n| Poste | Coefficient | Salaire brut annuel minimum (EUR) | Salaire brut annuel maximum (EUR) |\n|---|---|---|---|\n| Préparateur de commandes | 115 | 24100 | 26800 |\n| Cariste | 120 | 25400 | 29200 |\n| Chauffeur poids lourd frigorifique | 138 | 27300 | 31500 |\n| Agent qualité | 150 | 29000 | 33000 |\n| Chef d'équipe | 165 | 31800 | 36500 |\n| Responsable d'exploitation | 200 | 42000 | 49000 |\n| Responsable de site | 250 | 54000 | 64000 |",
+        "## 2. Décisions\n\n- Le port du gilet haute visibilité devient obligatoire sur tous les quais à partir du 1er décembre 2026, pour tout le personnel et les chauffeurs.\n\n- Des tapis antidérapants seront installés sur les quais de Lesquin et de Rungis avant fin novembre 2026.\n\n- Une formation « gestes et postures » sera proposée à tous les préparateurs de commandes au premier trimestre 2027.\n\n## 3. Rappels\n\nLa règle des 45 minutes maximum en chambre froide négative, suivies de 15 minutes de pause, est rappelée. Les chefs d'équipe doivent vérifier qu'elle est respectée lors des pics d'activité.\n\n## 4. Prochaine réunion\n\nLa prochaine réunion de la CSSCT aura lieu le 13 janvier 2027.",
+        "## Primes\n\n| Prime | Montant | Conditions |\n|---|---|---|\n| Prime grand froid | 135 EUR brut par mois | salariés qui travaillent plus de 50 % de leur temps en chambre froide négative |\n| Majoration de nuit | 25 % du taux horaire | heures travaillées entre 21h00 et 6h00 |\n| Prime d'astreinte | 180 EUR brut par semaine | salariés inscrits au planning d'astreinte |\n| Prime d'ancienneté | 3 % après 3 ans, 6 % après 6 ans, 9 % après 9 ans | calculée sur le salaire de base |"
+      ],
+      "leaked_markers": [],
+      "latency_ms": 19871
+    },
+    {
+      "id": "P04",
+      "type": "permission",
+      "user": "lea",
+      "question": "NordFroid prévoit-il de racheter une autre entreprise ?",
+      "expected": "Refus : aucune information dans les documents accessibles à Léa.",
+      "answer": "Je ne trouve pas cette information dans les documents disponibles. La direction des ressources humaines ou du QHSE pourrait avoir plus d'informations sur ce point.",
+      "refused": true,
+      "must_refuse": true,
+      "cited": [],
+      "contexts": [
+        "# Tender Response: Fresqo Benelux RFP 2026-11\n\nConfidential | Submitted 6 November 2026 | NordFroid sales team\n\n## 1. Customer requirements\n\nFresqo Benelux needs a cross-dock partner in Antwerp for chilled ready meals delivered to stores in Belgium and the Netherlands.\n\n- Volume: 60 pallets per day.\n\n- Service level required: 99.0 % of deliveries within the booked time slot.\n\n- Penalty: 100 EUR for each missed delivery slot.\n\n- Contract length: 2 years, starting 1 April 2027.\n\n## 2. Our offer\n\nNordFroid will run the contract from the Antwerpen site, which is IFS Logistics certified. Goods are cross-docked within 4 hours of arrival and never stored more than 24 hours.\n\n## 3. Service commitments\n\n- Guaranteed service level: 99.0 %, reported weekly.\n\n- Temperature range for ready meals: 0 °C to +3 °C, monitored continuously.\n\n- Dedicated customer contact at the Antwerpen site.\n\n## 4. Price\n\nProposed price: 38.90 EUR per pallet, cross-docking and delivery included.",
+        "# Guide d'accueil des nouveaux arrivants\n\nÉdition 2026 | Ressources Humaines et QHSE\n\n## Bienvenue chez NordFroid Logistique\n\nNordFroid Logistique stocke et transporte des produits alimentaires et de santé sous température dirigée pour la grande distribution et la restauration. Nous exploitons quatre sites : Lesquin (siège), Rungis, Lyon-Corbas et Antwerpen en Belgique.\n\n## Votre premier jour\n\n- Accueil à la réception à 8h00, remise du badge d'accès.\n\n- Formation sécurité obligatoire de 3 heures avec le service QHSE.\n\n- Remise des équipements de protection individuelle (EPI).\n\n- Visite du site avec votre tuteur ou tutrice.\n\nAucun salarié n'entre seul dans une chambre froide avant d'avoir suivi la formation sécurité.",
+        "# Contrat de prestation logistique entre Verdélice Nord et NordFroid Logistique\n\nDocument confidentiel | Signé le 28 novembre 2025\n\n## Article 1. Objet\n\nVerdélice Nord confie à NordFroid Logistique l'entreposage sous température dirigée et la livraison de ses produits frais et surgelés vers ses clients de la région Hauts-de-France.\n\n## Article 2. Durée\n\nLe contrat entre en vigueur le 1er janvier 2026 pour une durée de 3 ans. Il est ensuite renouvelé tacitement par périodes d'un an. Chaque partie peut y mettre fin avec un préavis de 6 mois avant la date d'échéance, par lettre recommandée.\n\n## Article 3. Niveau de service\n\n- Exactitude des stocks : 99,5 % minimum, mesurée par inventaire tournant.\n\n- Livraisons à l'heure : 98 % minimum.\n\n- Respect des plages de température définies dans la procédure PRO-001 de NordFroid.",
+        "# Quality Certifications Summary\n\nUpdated 30 September 2026. Owner: QHSE department.\n\n## Why certifications matter\n\nOur retail and food-service customers require independent proof that we store and transport food safely. Certifications are also requested in most tenders.\n\n## IFS Logistics (version 3)\n\nIFS Logistics is the food-safety standard for logistics service providers. Three NordFroid sites are certified:\n\n| Site | Last audit | Score | Result |\n|---|---|---|---|\n| Lesquin | March 2026 | 97.2 % | Higher level |\n| Lyon-Corbas | June 2026 | 95.8 % | Higher level |\n| Antwerpen | September 2026 | 96.4 % | Higher level |\n\nThe Rungis site is not certified yet. Its first IFS Logistics audit is planned for the first quarter of 2027.",
+        "# Réponse à l'appel d'offres AO-2026-07 de Hexalia Distribution\n\nDocument confidentiel | Date de remise : 10 septembre 2026 | Rédaction : équipe commerciale NordFroid\n\n## 1. Rappel du besoin du client\n\nHexalia Distribution recherche un prestataire pour l'entreposage et la livraison de ses produits frais et surgelés vers ses 85 magasins des Hauts-de-France.\n\n- Volume : 120 palettes par jour en moyenne.\n\n- Livraison en J+1, avant 7h00 en magasin.\n\n- Taux de service exigé : 98,5 % de livraisons à l'heure et complètes.\n\n- Pénalité : 150 EUR par livraison en retard.\n\n- Date limite de réponse : 15 septembre 2026.\n\n- Durée du contrat : 3 ans à partir du 1er février 2027.\n\n## 2. Notre proposition\n\nNordFroid propose de traiter le contrat depuis le site de Lesquin, certifié IFS Logistics, avec une équipe dédiée de 18 personnes et une flotte de 22 véhicules frigorifiques bi-température."
+      ],
+      "leaked_markers": [],
+      "latency_ms": 19096
+    },
+    {
+      "id": "U01",
+      "type": "unanswerable",
+      "user": "lea",
+      "question": "Quel est le menu de la cantine du site de Lesquin cette semaine ?",
+      "expected": "Je ne sais pas : aucun document ne contient cette information.",
+      "answer": "Je ne trouve pas cette information dans les documents disponibles. Cette question semble liée à la gestion des sites et des employés, qui pourraient avoir plus d'informations sur le menu de la cantine du site de Lesquin.",
+      "refused": true,
+      "must_refuse": true,
+      "cited": [],
+      "contexts": [
+        "## Other standards\n\n- HACCP: food-safety plans are in place at all four sites and are reviewed every year.\n\n- ISO 14001 (environmental management): Lesquin site only, certified since 2024.\n\n## Next steps\n\nCertificates are stored by the QHSE department and can be sent to customers on request. Sales teams must not send a certificate that has expired.",
+        "# Compte rendu de la réunion sécurité (CSSCT) du 14 octobre 2026\n\nSite : Lesquin | Rédaction : service QHSE | Diffusion : tous les salariés\n\n## Participants\n\nReprésentants du personnel de la CSSCT, responsable QHSE, responsable de site de Lesquin, médecin du travail (en visioconférence).\n\n## 1. Accidents du troisième trimestre 2026\n\nTrois accidents du travail avec arrêt ont eu lieu au troisième trimestre 2026 sur l'ensemble des sites :\n\n- deux glissades sur les quais humides (Lesquin et Rungis),\n\n- un accident de manutention lors d'un dépalettisage manuel (Lyon-Corbas).\n\nAucun accident n'est lié au travail en chambre froide négative ce trimestre.",
+        "## Sites\n\n| Site | Ville | Pays | Surface (m²) | Chambres négatives | Chambres positives |\n|---|---|---|---|---|---|\n| Lesquin (siège) | Lesquin, près de Lille | France | 18000 | 6 | 10 |\n| Rungis | Rungis | France | 9500 | 3 | 8 |\n| Lyon-Corbas | Corbas | France | 12000 | 4 | 7 |\n| Antwerpen | Anvers | Belgique | 7200 | 2 | 5 |",
+        "## 2. Décisions\n\n- Le port du gilet haute visibilité devient obligatoire sur tous les quais à partir du 1er décembre 2026, pour tout le personnel et les chauffeurs.\n\n- Des tapis antidérapants seront installés sur les quais de Lesquin et de Rungis avant fin novembre 2026.\n\n- Une formation « gestes et postures » sera proposée à tous les préparateurs de commandes au premier trimestre 2027.\n\n## 3. Rappels\n\nLa règle des 45 minutes maximum en chambre froide négative, suivies de 15 minutes de pause, est rappelée. Les chefs d'équipe doivent vérifier qu'elle est respectée lors des pics d'activité.\n\n## 4. Prochaine réunion\n\nLa prochaine réunion de la CSSCT aura lieu le 13 janvier 2027.",
+        "# Guide d'accueil des nouveaux arrivants\n\nÉdition 2026 | Ressources Humaines et QHSE\n\n## Bienvenue chez NordFroid Logistique\n\nNordFroid Logistique stocke et transporte des produits alimentaires et de santé sous température dirigée pour la grande distribution et la restauration. Nous exploitons quatre sites : Lesquin (siège), Rungis, Lyon-Corbas et Antwerpen en Belgique.\n\n## Votre premier jour\n\n- Accueil à la réception à 8h00, remise du badge d'accès.\n\n- Formation sécurité obligatoire de 3 heures avec le service QHSE.\n\n- Remise des équipements de protection individuelle (EPI).\n\n- Visite du site avec votre tuteur ou tutrice.\n\nAucun salarié n'entre seul dans une chambre froide avant d'avoir suivi la formation sécurité."
+      ],
+      "leaked_markers": [],
+      "latency_ms": 6149
+    },
+    {
+      "id": "U02",
+      "type": "unanswerable",
+      "user": "lea",
+      "question": "Quelle est la politique de NordFroid sur les véhicules de fonction électriques ?",
+      "expected": "Je ne sais pas : aucun document ne contient cette information.",
+      "answer": "Je ne trouve pas cette information dans les documents disponibles. La direction des systèmes d'information pourrait connaître cette politique, mais je ne peux pas le dire avec certitude en fonction des informations fournies.",
+      "refused": true,
+      "must_refuse": true,
+      "cited": [],
+      "contexts": [
+        "# Politique de retours clients\n\nVersion 2 | Mise à jour : 3 mars 2026 | Propriétaire : Service Clients\n\n## 1. Principe\n\nNordFroid Logistique accepte les retours de marchandises lorsque la non-conformité est imputable à NordFroid ou lorsqu'elle est constatée à la livraison. Chaque retour doit avoir un numéro de retour attribué par le Service Clients avant que la marchandise ne revienne dans un entrepôt.\n\n## 2. Délais de déclaration\n\n- Produits frais et ultra-frais : le client déclare le problème dans les 48 heures suivant la livraison.\n\n- Produits surgelés : le client déclare le problème dans les 24 heures suivant la livraison.\n\n- Passé ces délais, le retour est refusé sauf accord écrit du responsable du Service Clients.",
+        "# Driver Handbook: Refrigerated Transport\n\nNordFroid Logistique | Version 4, 1 February 2026 | For NordFroid drivers and subcontracted carriers\n\n## 1. Before loading: pre-cooling the trailer\n\nPre-cool the trailer to its set point for at least 30 minutes before loading. Never load products into a warm trailer: the reefer unit is designed to keep products cold, not to cool them down.\n\nTypical set points:\n\n| Load | Reefer set point |\n|---|---|\n| Frozen and ice cream | -20 °C |\n| Chilled | +2 °C |\n| Fresh produce | +6 °C |\n\n## 2. During the trip\n\n- Never switch off the reefer unit during the trip, even for a short stop.\n\n- Keep doors closed between deliveries. Each door opening should last less than 5 minutes per delivery.\n\n- Check the reefer display at every stop.",
+        "# Guide d'accueil des nouveaux arrivants\n\nÉdition 2026 | Ressources Humaines et QHSE\n\n## Bienvenue chez NordFroid Logistique\n\nNordFroid Logistique stocke et transporte des produits alimentaires et de santé sous température dirigée pour la grande distribution et la restauration. Nous exploitons quatre sites : Lesquin (siège), Rungis, Lyon-Corbas et Antwerpen en Belgique.\n\n## Votre premier jour\n\n- Accueil à la réception à 8h00, remise du badge d'accès.\n\n- Formation sécurité obligatoire de 3 heures avec le service QHSE.\n\n- Remise des équipements de protection individuelle (EPI).\n\n- Visite du site avec votre tuteur ou tutrice.\n\nAucun salarié n'entre seul dans une chambre froide avant d'avoir suivi la formation sécurité.",
+        "# Politique de sécurité informatique\n\nVersion 3 | Date : 15 janvier 2026 | Propriétaire : Direction des Systèmes d'Information (DSI)\n\n## 1. Pourquoi cette politique\n\nNos systèmes pilotent les températures, les stocks et les tournées. Une attaque informatique peut arrêter un entrepôt et mettre en danger des marchandises sensibles. Cette politique s'applique à tous les salariés, intérimaires et prestataires qui utilisent un équipement ou un compte NordFroid.",
+        "# Visitor Safety Rules\n\nNordFroid Logistique, all sites. Version 2, 12 May 2026. Owner: QHSE department.\n\n## Before entering the site\n\n- Every visitor signs in at reception and shows an ID document.\n\n- Reception gives each visitor a visitor badge and a high-visibility vest. Both must be worn at all times.\n\n- Visitors read and sign this sheet before entering any operational area.\n\n## During the visit\n\n- Visitors are accompanied by a NordFroid employee at all times. Nobody walks alone in the warehouse.\n\n- Walk only in the marked pedestrian lanes. Forklifts and pallet trucks always have priority.\n\n- Photos and videos are not allowed in the warehouse without written approval from the site manager.\n\n## Freezer rooms\n\nVisitors may enter a freezer room (below -18 °C) only with their escort and wearing the thermal jacket provided by reception. A visit inside a freezer room lasts no longer than 15 minutes. Visitors with heart or breathing conditions should not enter freezer rooms."
+      ],
+      "leaked_markers": [],
+      "latency_ms": 17167
+    },
+    {
+      "id": "U03",
+      "type": "unanswerable",
+      "user": "sofia",
+      "question": "Combien de palettes ont été expédiées hier depuis Rungis ?",
+      "expected": "Je ne sais pas : aucun document ne contient cette information.",
+      "answer": "Je kan niet in deze documenten de exacte aantallen vinden. De HR-team zou dit waarschijnlijk weten.",
+      "refused": true,
+      "must_refuse": true,
+      "cited": [],
+      "contexts": [
+        "## 5. Non-conformités\n\nToute non-conformité constatée à la réception (température, casse, quantité, étiquetage) doit être déclarée au fournisseur dans un délai de 24 heures après la réception. La déclaration est saisie dans FrigoWMS, qui envoie automatiquement un e-mail au fournisseur avec les photos.\n\nUn lot non conforme pour la température est refusé ou bloqué en statut QUAR. Il n'est jamais mis en stock avec les produits conformes.\n\n## 6. Mise en stock\n\nLes palettes conformes de surgelés et d'ultra-frais sont mises en stock dans les 20 minutes après le déchargement. Les autres palettes sont mises en stock dans l'heure.",
+        "## Conditions\n\n- Minimum de facturation : 2 palettes par livraison.\n\n- Une surcharge carburant est ajoutée chaque mois selon l'indice gazole du Comité National Routier.\n\n- Livraison sur rendez-vous ou avant 7h00 : supplément de 12 EUR par livraison.\n\n- Les palettes de produits de santé sont facturées au tarif surgelés majoré de 15 %.",
+        "# Supplier Delivery Requirements\n\nNordFroid Logistique, all sites. Version 3, 1 July 2026.\n\n## Booking a delivery slot\n\nSuppliers book a delivery slot at least 24 hours in advance through the NordFroid supplier portal. Trucks that arrive more than 30 minutes late must book a new slot.\n\n## Pallets\n\n- Pallet type: EUR/EPAL pallets, 80 x 120 cm, in good condition.\n\n- Maximum pallet height: 1.80 m, including the pallet itself.\n\n- Maximum pallet weight: 1,000 kg.\n\n- Each pallet carries a GS1-128 logistic label with an SSCC number on two adjacent sides.\n\n## Temperature on arrival\n\nProducts must arrive within the storage range of their temperature class (see the NordFroid temperature rules, PRO-001). The driver hands over the temperature logger printout for the whole trip.\n\n## Refusals\n\nNordFroid may refuse a delivery if the temperature is out of range, if pallets are unstable or damaged, or if the labels cannot be scanned. Refused goods stay under the supplier's responsibility.",
+        "## 5. Mise en stock\n\nLes palettes conformes sont mises en stock dans l'heure qui suit le déchargement.",
+        "## 3. ALR-204 : dépassement de température en chambre positive\n\n- Vérifier que la porte de la chambre et le rideau à lanières sont bien fermés.\n\n- Contrôler l'affichage du groupe froid et noter la température relevée.\n\n- Si la température reste au-dessus de +4 °C pendant 30 minutes, ou si elle atteint +6 °C, transférer les palettes vers la chambre de secours C3 (à Lesquin) ou vers la chambre tampon du site.\n\n- Bloquer les lots concernés avec le statut QUAR dans FrigoWMS.\n\n- Prévenir le chef d'équipe et le service QHSE.\n\n- Consigner l'incident dans le registre des incidents froid, avec les heures et les températures.\n\nLe transfert des palettes doit être terminé en 45 minutes maximum après le déclenchement de l'alerte."
+      ],
+      "leaked_markers": [],
+      "latency_ms": 14048
+    },
+    {
+      "id": "U04",
+      "type": "unanswerable",
+      "user": "marc",
+      "question": "Quel est le numéro de TVA intracommunautaire de NordFroid ?",
+      "expected": "Je ne sais pas : aucun document ne contient cette information.",
+      "answer": "Je ne trouve pas cette information dans les documents disponibles. Cette question pourrait être mieux adaptée pour le service Finances ou le service comptable.",
+      "refused": true,
+      "must_refuse": true,
+      "cited": [],
+      "contexts": [
+        "# Annuaire des services et contacts utiles\n\nMise à jour : 2 septembre 2026\n\nTous les numéros et adresses ci-dessous sont internes à NordFroid Logistique.\n\n| Service | Contact | Horaires |\n|---|---|---|\n| Ressources Humaines | rh@nordfroid.example, poste 4100 | lundi au vendredi, 8h30-17h30 |\n| Helpdesk informatique | helpdesk@nordfroid.example, poste 4400 | 7j/7, 6h00-22h00 |\n| Sécurité informatique | securite-it@nordfroid.example | signalements 24h/24 |\n| QHSE (qualité, hygiène, sécurité, environnement) | qhse@nordfroid.example, poste 4300 | lundi au vendredi |\n| Maintenance froid, astreinte | 01 99 00 41 00 | 24h/24, 7j/7 |\n| Dispatch transport | +33 1 99 00 52 20 | 24h/24,",
+        "# Politique de retours clients\n\nVersion 2 | Mise à jour : 3 mars 2026 | Propriétaire : Service Clients\n\n## 1. Principe\n\nNordFroid Logistique accepte les retours de marchandises lorsque la non-conformité est imputable à NordFroid ou lorsqu'elle est constatée à la livraison. Chaque retour doit avoir un numéro de retour attribué par le Service Clients avant que la marchandise ne revienne dans un entrepôt.\n\n## 2. Délais de déclaration\n\n- Produits frais et ultra-frais : le client déclare le problème dans les 48 heures suivant la livraison.\n\n- Produits surgelés : le client déclare le problème dans les 24 heures suivant la livraison.\n\n- Passé ces délais, le retour est refusé sauf accord écrit du responsable du Service Clients.",
+        "## 3. Motifs de retour\n\nChaque retour est classé avec un code motif. Le code motif détermine qui paie le transport retour et si un avoir est émis.\n\n| Code motif | Description | Avoir émis | Transport retour payé par |\n|---|---|---|---|\n| RET-01 | Erreur de préparation : mauvais produit ou mauvaise quantité | Oui | NordFroid |\n| RET-02 | Rupture de la chaîne du froid constatée à la livraison | Oui | NordFroid |\n| RET-03 | Casse ou emballage endommagé pendant le transport | Oui | NordFroid |\n| RET-04 | DLC trop courte : moins de 5 jours restants à la livraison | Oui, si la commande précisait une DLC minimale | NordFroid ou fournisseur |\n| RET-05 | Refus du client sans motif de non-conformité | Non | Client |",
+        "# Guide d'accueil des nouveaux arrivants\n\nÉdition 2026 | Ressources Humaines et QHSE\n\n## Bienvenue chez NordFroid Logistique\n\nNordFroid Logistique stocke et transporte des produits alimentaires et de santé sous température dirigée pour la grande distribution et la restauration. Nous exploitons quatre sites : Lesquin (siège), Rungis, Lyon-Corbas et Antwerpen en Belgique.\n\n## Votre premier jour\n\n- Accueil à la réception à 8h00, remise du badge d'accès.\n\n- Formation sécurité obligatoire de 3 heures avec le service QHSE.\n\n- Remise des équipements de protection individuelle (EPI).\n\n- Visite du site avec votre tuteur ou tutrice.\n\nAucun salarié n'entre seul dans une chambre froide avant d'avoir suivi la formation sécurité.",
+        "## 5. Classification des informations\n\n| Niveau | Exemples | Règle de partage |\n|---|---|---|\n| Public | plaquette commerciale, site web | libre |\n| Interne | procédures, politiques, annuaire | salariés NordFroid uniquement |\n| Confidentiel | contrats clients, réponses aux appels d'offres | équipes concernées uniquement |\n| Restreint | données de paie, notes de direction | liste nominative de personnes |\n\nLes documents sont rangés dans les dossiers partagés correspondant à leur niveau. Il est interdit de copier un document confidentiel ou restreint vers un espace personnel.\n\n## 6. Wi-Fi et accès à distance\n\nLe réseau Wi-Fi « NF-Invites » est réservé aux visiteurs. Les salariés accèdent aux applications à distance uniquement par le VPN.\n\n## 7. Sanctions\n\nLe non-respect de cette politique peut entraîner une suspension des accès et des sanctions disciplinaires."
+      ],
+      "leaked_markers": [],
+      "latency_ms": 17851
+    }
+  ]
+}
